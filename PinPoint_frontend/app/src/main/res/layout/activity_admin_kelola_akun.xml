@@ -6,7 +6,6 @@
     android:layout_height="match_parent"
     android:background="#F8F9FF">
 
-    <!-- Bottom Navigation Bar -->
     <include
         android:id="@+id/bottomNavContainer"
         layout="@layout/layout_admin_bottom_nav"
@@ -14,7 +13,6 @@
         android:layout_height="96dp"
         android:layout_alignParentBottom="true" />
 
-    <!-- Header and Stats Container -->
     <LinearLayout
         android:id="@+id/headerAndStats"
         android:layout_width="match_parent"
@@ -32,7 +30,6 @@
             android:textSize="22sp"
             android:textStyle="bold" />
 
-        <!-- Statistik Akun (Satu baris, Klik untuk Filter) -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -182,7 +179,6 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- List Akun Scrollable -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvAccountList"
         android:layout_width="match_parent"
@@ -195,7 +191,6 @@
         android:scrollbars="vertical"
         tools:listitem="@layout/item_account_card" />
 
-    <!-- Floating Action Button -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/btnAddAccountFAB"
         android:layout_width="wrap_content"

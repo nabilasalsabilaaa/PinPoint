@@ -34,7 +34,7 @@ class RiwayatActivity : AppCompatActivity() {
     private lateinit var historyAdapter: UserReportAdapter
 
     private var myReportsList: List<LaporanResponse> = emptyList()
-    private var selectedStatusFilter: Long? = null // null = Semua Status
+    private var selectedStatusFilter: Long? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

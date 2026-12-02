@@ -1,0 +1,41 @@
+================================================================================
+                  PETUNJUK 01: UNIT TESTING (JUNIT & MOCKITO)
+================================================================================
+
+PENJELASAN SINGKAT:
+Menguji fungsi logika terkecil secara terisolasi (white-box) menggunakan JUnit 5
+& Mockito (Backend) serta JUnit 4 (Android). TIDAK memerlukan server menyala,
+TIDAK memerlukan emulator, dan TIDAK membuat data laporan di database.
+
+DAFTAR FILE KODE TESTING (Salinan tersedia di folder ini):
+- PhoneNumberUtilsTest.java      (Backend: PinPoint_backend\src\test\...)
+- AuthServiceTest.java           (Backend: PinPoint_backend\src\test\...)
+- GovernmentReportServiceTest.java (Backend: PinPoint_backend\src\test\...)
+- ReportDtoUnitTest.kt           (Android: PinPoint_frontend\app\src\test\...)
+
+
+--------------------------------------------------------------------------------
+[BAGIAN A] KODE CMD UNTUK MENJALANKAN TESTING SAJA
+--------------------------------------------------------------------------------
+1) Jalankan Unit Test Backend (JUnit 5 + Mockito):
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_backend
+   mvnw.cmd test -Dtest=PhoneNumberUtilsTest,AuthServiceTest,GovernmentReportServiceTest
+
+2) Jalankan Unit Test Android (JUnit 4):
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_frontend
+   gradlew.bat testDebugUnitTest
+
+
+--------------------------------------------------------------------------------
+[BAGIAN B] KODE CMD TERPISAH UNTUK MENGAMBIL / SIMPAN FILE REPORT
+--------------------------------------------------------------------------------
+Jalankan perintah ini di CMD untuk menyalin hasil report ke dalam folder
+01_unit_testing\reports\ (otomatis menimpa report lama):
+
+   mkdir "C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\01_unit_testing\reports" 2>nul
+   xcopy /E /I /Y "C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_frontend\app\build\reports\tests\testDebugUnitTest" "C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\01_unit_testing\reports\android_junit_html"
+   xcopy /E /I /Y "C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_backend\target\surefire-reports" "C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\01_unit_testing\reports\backend_surefire"
+
+Buka file report HTML di browser:
+   01_unit_testing\reports\android_junit_html\index.html
+================================================================================

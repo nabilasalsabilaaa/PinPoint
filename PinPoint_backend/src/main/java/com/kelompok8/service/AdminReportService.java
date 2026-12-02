@@ -111,7 +111,6 @@ public class AdminReportService {
         Laporan laporan = laporanRepository.findById(idLaporan)
                 .orElseThrow(() -> new RuntimeException("Laporan tidak ditemukan"));
 
-        // Update status laporan menjadi disetujui / terverifikasi (ID Status 2 = Terverifikasi)
         laporan.setIdStatus(2L);
         laporan.setTanggalUpdate(LocalDateTime.now());
         Laporan updated = laporanRepository.save(laporan);
@@ -148,7 +147,6 @@ public class AdminReportService {
         Laporan laporan = laporanRepository.findById(idLaporan)
                 .orElseThrow(() -> new RuntimeException("Laporan tidak ditemukan"));
 
-        // Update status laporan menjadi ditolak (ID Status 3 = Ditolak)
         laporan.setIdStatus(3L);
         laporan.setTanggalUpdate(LocalDateTime.now());
         Laporan updated = laporanRepository.save(laporan);
@@ -194,5 +192,12 @@ public class AdminReportService {
                 .collect(Collectors.toMap(User::getId, u -> u, (a, b) -> a));
         enrichReportData(r, categoryMap, userMap);
         return r;
+    }
+
+    public void deleteReport(Long idLaporan) {
+        if (!laporanRepository.existsById(idLaporan)) {
+            throw new RuntimeException("Laporan tidak ditemukan");
+        }
+        laporanRepository.deleteById(idLaporan);
     }
 }

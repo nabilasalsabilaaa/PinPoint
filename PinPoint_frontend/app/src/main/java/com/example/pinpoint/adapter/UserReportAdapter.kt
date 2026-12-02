@@ -52,7 +52,6 @@ class UserReportAdapter(
         holder.tvCardTitle.text = report.resolvedTitle()
         holder.tvCardLocation.text = report.resolvedLocation()
 
-        // Status pengerjaan dari database (tanpa emoji)
         when (report.idStatus) {
             2L -> {
                 holder.tvCardStatus.text = "Terverifikasi"
@@ -81,7 +80,6 @@ class UserReportAdapter(
             }
         }
 
-        // Foto laporan dari user
         val photos = report.resolvedPhotoUrls()
         holder.tvCardPhotoCount.text = if (photos.isNotEmpty()) photos.size.toString() else "1"
         val mainPhoto = report.resolvedPhotoUrl()
@@ -108,7 +106,6 @@ class UserReportAdapter(
             }
         }
 
-        // Dukungan Warga
         val supportCount = getSupportCount(report)
         val supported = isSupportedByMe(report)
         holder.tvCardSupportCount.text = "$supportCount Warga Mendukung"

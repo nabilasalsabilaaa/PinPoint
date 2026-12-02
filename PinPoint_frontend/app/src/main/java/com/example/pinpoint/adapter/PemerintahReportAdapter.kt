@@ -48,7 +48,6 @@ class PemerintahReportAdapter(
         holder.tvFooterTag.text = item.footerTag
         holder.tvBtnActionText.text = item.actionText
 
-        // Configure Status Badge tanpa emoji
         when (item.status.uppercase()) {
             "SEDANG_DIPROSES", "DIPROSES" -> {
                 holder.tvStatusBadge.text = "Sedang Diproses"
@@ -67,7 +66,6 @@ class PemerintahReportAdapter(
             }
         }
 
-        // Configure Action Button style
         if (item.isPrimaryButton) {
             holder.btnDetailAndAction.background = ContextCompat.getDrawable(context, R.drawable.bg_btn_primary)
             holder.tvBtnActionText.setTextColor(Color.WHITE)
@@ -76,7 +74,6 @@ class PemerintahReportAdapter(
             holder.tvBtnActionText.setTextColor(Color.parseColor("#0B3C8C"))
         }
 
-        // Load Thumbnail with Glide
         if (item.imageUrl.isNotEmpty()) {
             Glide.with(context)
                 .load(item.imageUrl)

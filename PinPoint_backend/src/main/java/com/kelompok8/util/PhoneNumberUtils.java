@@ -7,14 +7,6 @@ public final class PhoneNumberUtils {
 
     private PhoneNumberUtils() {}
 
-    /**
-     * Menormalkan nomor telepon Indonesia agar selalu konsisten diawali angka '0'.
-     * Contoh:
-     * - "+6281234567890" -> "081234567890"
-     * - "6281234567890"  -> "081234567890"
-     * - "0812-3456-7890" -> "081234567890"
-     * - "81234567890"    -> "081234567890"
-     */
     public static String normalizeToLocalZero(String rawPhone) {
         if (rawPhone == null) {
             return "";
@@ -33,10 +25,6 @@ public final class PhoneNumberUtils {
         return cleaned;
     }
 
-    /**
-     * Menghasilkan semua variasi format nomor yang ekuivalen (0..., 62..., +62..., 8...)
-     * untuk pengecekan duplikasi & pencarian data lama di database.
-     */
     public static Set<String> buildEquivalentVariants(String rawPhone) {
         Set<String> variants = new LinkedHashSet<>();
         if (rawPhone == null || rawPhone.isBlank()) {

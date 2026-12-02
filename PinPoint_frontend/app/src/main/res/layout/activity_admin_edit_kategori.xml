@@ -17,7 +17,6 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- 1. Header -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -44,7 +43,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- 2. Info Card -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -129,7 +127,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- 3. Form Edit -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -169,7 +166,6 @@
                 android:textSize="13sp"
                 android:layout_marginBottom="16dp" />
 
-            <!-- 4. Grid Ikon -->
             <TextView
                 android:id="@+id/tvSelectedIconLabel"
                 android:layout_width="match_parent"
@@ -220,7 +216,6 @@
                 </LinearLayout>
             </GridLayout>
 
-            <!-- Bagian Deskripsi dengan tvCharCounter -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

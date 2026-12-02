@@ -91,7 +91,7 @@ public class AdminUserService {
             userRequest.setNoTelepon(normalizedPhone);
         }
         if (userRequest.getIdRole() == null) {
-            userRequest.setIdRole(3L); // Default Dinas/Pemerintah jika dibuat dari Admin
+            userRequest.setIdRole(3L);
         }
         if (userRequest.getStatusAkun() == null || userRequest.getStatusAkun().isBlank()) {
             userRequest.setStatusAkun("ACTIVE");
@@ -107,13 +107,11 @@ public class AdminUserService {
     public User updateUserStatus(Long id, boolean active, String statusAkun) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Pengguna tidak ditemukan"));
-        
         if (statusAkun != null && !statusAkun.isBlank()) {
             user.setStatusAkun(statusAkun);
         } else {
             user.setActive(active);
         }
-        
         User saved = userRepository.save(user);
         saved.setReportCount((int) laporanRepository.countByIdUser(saved.getId()));
         return saved;

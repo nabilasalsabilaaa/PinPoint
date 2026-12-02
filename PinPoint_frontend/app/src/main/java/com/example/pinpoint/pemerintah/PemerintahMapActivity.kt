@@ -73,14 +73,12 @@ class PemerintahMapActivity : AppCompatActivity(), OnMapReadyCallback {
     private lateinit var etSearchMap: EditText
     private lateinit var llMapCategoryChips: LinearLayout
 
-    // Tampilan 1: List Vertikal
     private lateinit var cardMapListContainer: CardView
     private lateinit var rvMapReportList: RecyclerView
     private lateinit var tvEmptyMapReportList: TextView
     private lateinit var tvMapListTotalCount: TextView
     private lateinit var compactListAdapter: MapCompactListAdapter
 
-    // Tampilan 2: Floating Carousel ViewPager2 + Tombol X
     private lateinit var layoutFloatingCarouselContainer: LinearLayout
     private lateinit var vpMapFloatingCards: ViewPager2
     private lateinit var btnCloseFloatingCarousel: View
@@ -185,14 +183,12 @@ class PemerintahMapActivity : AppCompatActivity(), OnMapReadyCallback {
     }
 
     private fun setupListAndCarousel() {
-        // 1. Setup List Vertikal (Tampilan 1 Default)
         rvMapReportList.layoutManager = LinearLayoutManager(this)
         compactListAdapter = MapCompactListAdapter(emptyList()) { index ->
             showFloatingCarouselAt(index, focusMap = true)
         }
         rvMapReportList.adapter = compactListAdapter
 
-        // 2. Setup Floating Carousel ViewPager2 (Tampilan 2 Swipe Horizontal dengan Peek Kiri-Kanan)
         floatingCarouselAdapter = MapFloatingCarouselAdapter(
             items = emptyList(),
             onPhotoClick = { report ->
@@ -214,13 +210,11 @@ class PemerintahMapActivity : AppCompatActivity(), OnMapReadyCallback {
         vpMapFloatingCards.offscreenPageLimit = 1
         (vpMapFloatingCards.getChildAt(0) as? RecyclerView)?.overScrollMode = View.OVER_SCROLL_NEVER
 
-        // Efek transisi geser horizontal yang halus antar floating card
         vpMapFloatingCards.setPageTransformer { page, position ->
             val absPos = kotlin.math.abs(position)
             page.scaleY = 0.92f + (1f - absPos.coerceAtMost(1f)) * 0.08f
         }
 
-        // Saat card digeser ke samping (kiri/kanan), pindahkan fokus titik di peta!
         vpMapFloatingCards.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
@@ -233,7 +227,6 @@ class PemerintahMapActivity : AppCompatActivity(), OnMapReadyCallback {
             }
         })
 
-        // Tombol X untuk menutup Floating Card & kembali ke List Vertikal
         btnCloseFloatingCarousel.setOnClickListener {
             showVerticalListView()
         }
@@ -286,7 +279,6 @@ class PemerintahMapActivity : AppCompatActivity(), OnMapReadyCallback {
             requestLocationPermission()
         }
 
-        // Saat salah satu pin di peta diklik -> tunjukkan titiknya & ubah tampilan ke Floating Carousel Card!
         map.setOnMarkerClickListener { marker ->
             val index = marker.tag as? Int
             if (index != null && index in filteredReports.indices) {
@@ -305,7 +297,6 @@ class PemerintahMapActivity : AppCompatActivity(), OnMapReadyCallback {
             }
         }
 
-        // Klik area kosong di peta kembali ke Mode List Vertikal
         map.setOnMapClickListener {
             if (isFloatingCarouselVisible) {
                 showVerticalListView()
@@ -593,7 +584,6 @@ class PemerintahMapActivity : AppCompatActivity(), OnMapReadyCallback {
         } ?: -1
         selectedReportIndex = if (previousIndex >= 0) previousIndex else 0
 
-        // Perbarui kedua adapter (List Vertikal & Floating Carousel)
         compactListAdapter.updateList(filteredReports)
         floatingCarouselAdapter.updateList(filteredReports)
         tvMapListTotalCount.text = "${filteredReports.size} Titik Laporan"
@@ -614,7 +604,6 @@ class PemerintahMapActivity : AppCompatActivity(), OnMapReadyCallback {
             }
         }
 
-        // Jika halaman dibuka dari Detail Laporan, pilih laporan tersebut dan tampilkan floating card + rute
         pendingRouteReportId?.let { requestedId ->
             val requestedIndex = filteredReports.indexOfFirst {
                 it.resolvedId().toString() == requestedId
@@ -830,9 +819,6 @@ class PemerintahMapActivity : AppCompatActivity(), OnMapReadyCallback {
         routeExecutor.shutdownNow()
     }
 
-    // =========================================================================
-    // ADAPTER 1: TAMPILAN LIST VERTIKAL RINGKAS (Nomor Laporan + Kategori + Judul)
-    // =========================================================================
     private class MapCompactListAdapter(
         private var items: List<ReportDto>,
         private val onItemClick: (Int) -> Unit
@@ -885,9 +871,6 @@ class PemerintahMapActivity : AppCompatActivity(), OnMapReadyCallback {
         }
     }
 
-    // =========================================================================
-    // ADAPTER 2: TAMPILAN FLOATING CAROUSEL CARD (Bisa Digeser ke Samping)
-    // =========================================================================
     private class MapFloatingCarouselAdapter(
         private var items: List<ReportDto>,
         private val onPhotoClick: (ReportDto) -> Unit,

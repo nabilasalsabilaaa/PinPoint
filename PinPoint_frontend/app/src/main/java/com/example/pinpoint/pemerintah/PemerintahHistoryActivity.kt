@@ -77,7 +77,6 @@ class PemerintahHistoryActivity : AppCompatActivity() {
     private fun setupRecyclerView() {
         rvHistory.layoutManager = LinearLayoutManager(this)
         historyAdapter = PemerintahHistoryAdapter(emptyList()) { item ->
-            // Saat card diklik mengarahkan ke Detail Verifikasi
             val intent = Intent(this, DetailVerifikasiActivity::class.java)
             intent.putExtra("REPORT_ID", item.reportId)
             startActivity(intent)

@@ -14,7 +14,6 @@
         android:layout_height="match_parent"
         android:layout_above="@id/bottomNavContainer" />
 
-    <!-- Top Overlay: Search Bar & Action Buttons (Tetap pada tempatnya) -->
     <LinearLayout
         android:id="@+id/topMapOverlay"
         android:layout_width="match_parent"
@@ -60,7 +59,6 @@
                     android:singleLine="true" />
             </LinearLayout>
 
-            <!-- GPS Button (Tetap pada tempatnya) -->
             <FrameLayout
                 android:id="@+id/btnGps"
                 android:layout_width="48dp"
@@ -79,7 +77,6 @@
                     app:tint="#0B3C8C" />
             </FrameLayout>
 
-            <!-- Layer/Satelit Button (Tetap pada tempatnya) -->
             <FrameLayout
                 android:id="@+id/btnLayer"
                 android:layout_width="48dp"
@@ -98,7 +95,6 @@
             </FrameLayout>
         </LinearLayout>
 
-        <!-- Dynamic Filter Chips Row -->
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -128,7 +124,6 @@
         </HorizontalScrollView>
     </LinearLayout>
 
-    <!-- Floating Quick Access Zoom Controls (Atas ke Bawah: Zoom Out, Zoom In) -->
     <LinearLayout
         android:id="@+id/layoutMapZoomControls"
         android:layout_width="38dp"
@@ -172,7 +167,6 @@
             android:focusable="true" />
     </LinearLayout>
 
-    <!-- ================= TAMPILAN 1: LIST VERTIKAL LAPORAN (DEFAULT - SEPERTI REFERENSI GAMBAR 3) ================= -->
     <androidx.cardview.widget.CardView
         android:id="@+id/cardMapListContainer"
         android:layout_width="match_parent"
@@ -241,7 +235,6 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- ================= TAMPILAN 2: FLOATING CARD CAROUSEL (SWIPE KE SAMPING - SEPERTI REFERENSI GAMBAR 1 & 2) ================= -->
     <LinearLayout
         android:id="@+id/layoutFloatingCarouselContainer"
         android:layout_width="match_parent"
@@ -254,7 +247,6 @@
         android:orientation="vertical"
         android:visibility="gone">
 
-        <!-- ViewPager2 Horizontal dengan Peek Kiri-Kanan -->
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/vpMapFloatingCards"
             android:layout_width="match_parent"
@@ -263,7 +255,6 @@
             android:clipToPadding="false"
             android:paddingHorizontal="20dp" />
 
-        <!-- Tombol Bulat X untuk Menutup Floating Card & Kembali ke List Vertikal -->
         <androidx.cardview.widget.CardView
             android:id="@+id/btnCloseFloatingCarousel"
             android:layout_width="38dp"
@@ -286,7 +277,6 @@
         </androidx.cardview.widget.CardView>
     </LinearLayout>
 
-    <!-- Floating Bottom Navigation (Selaras dengan Admin) -->
     <include
         android:id="@+id/bottomNavContainer"
         layout="@layout/layout_pemerintah_bottom_nav"

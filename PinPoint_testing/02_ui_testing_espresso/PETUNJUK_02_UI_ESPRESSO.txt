@@ -1,0 +1,42 @@
+================================================================================
+                  PETUNJUK 02: UI TESTING ANDROID (ESPRESSO)
+================================================================================
+
+PENJELASAN SINGKAT:
+Menguji komponen antarmuka per layar (tombol, input, validasi error, draf lokal
+NFR-12, dan tampilan profil) secara otomatis di Emulator / HP Android.
+Menggunakan sesi simulasi lokal (TIDAK membuat laporan ke database server).
+
+DAFTAR FILE KODE TESTING (Salinan tersedia di folder ini, kode aktif di androidTest\...\ui\):
+- OnboardingAndNavigationEspressoTest.kt
+- LoginUiEspressoTest.kt
+- RegisterUiEspressoTest.kt
+- FormPelaporanUiEspressoTest.kt
+- UserProfileAndSessionUiEspressoTest.kt
+
+PRASYARAT:
+Nyalakan 1 Emulator Android di Android Studio (atau colok HP fisik dengan USB
+Debugging aktif) dan pastikan layar tidak terkunci.
+
+
+--------------------------------------------------------------------------------
+[BAGIAN A] KODE CMD UNTUK MENJALANKAN TESTING SAJA
+--------------------------------------------------------------------------------
+Buka CMD lalu jalankan khusus paket UI Espresso:
+
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_frontend
+   gradlew.bat connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.package=com.example.pinpoint.ui
+
+
+--------------------------------------------------------------------------------
+[BAGIAN B] KODE CMD TERPISAH UNTUK MENGAMBIL / SIMPAN FILE REPORT HTML
+--------------------------------------------------------------------------------
+Jalankan perintah ini di CMD untuk menyalin laporan HTML Espresso ke folder
+02_ui_testing_espresso\reports\:
+
+   mkdir "C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\02_ui_testing_espresso\reports" 2>nul
+   xcopy /E /I /Y "C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_frontend\app\build\reports\androidTests\connected\debug" "C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\02_ui_testing_espresso\reports"
+
+Buka file report HTML di browser:
+   02_ui_testing_espresso\reports\index.html
+================================================================================

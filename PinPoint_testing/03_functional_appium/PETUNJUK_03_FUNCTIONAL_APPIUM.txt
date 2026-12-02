@@ -1,0 +1,45 @@
+================================================================================
+               PETUNJUK 03: FUNCTIONAL TESTING (APPIUM + PYTEST)
+================================================================================
+
+PENJELASAN SINGKAT:
+Menguji alur bisnis fungsional End-to-End layaknya pengguna nyata di Emulator/HP
+yang terhubung ke server Spring Boot & PostgreSQL aktif (Login User nyata dan
+Buat Laporan baru).
+Dilengkapi fitur AUTO-CLEANUP (CLEANUP_TEST_REPORTS=true di .env) sehingga
+laporan uji [APPIUM] otomatis dihapus kembali seusai tes agar tidak menumpuk.
+
+DAFTAR FILE KODE TESTING DI FOLDER INI:
+- conftest.py
+- test_functional_appium.py
+
+PRASYARAT (SEKALI INSTAL SAJA):
+1) Install Node.js, lalu di CMD jalankan sekali:
+     npm install -g appium
+     appium driver install uiautomator2
+2) Install library Python Appium:
+     cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing
+     pip install -r requirements.txt
+3) Sebelum testing dimulai, pastikan 3 hal menyala:
+   - Server Backend Spring Boot menyala (port 8081)
+   - Emulator Android / HP fisik menyala
+   - Buka 1 jendela CMD terpisah dan nyalakan server Appium:
+       appium
+
+
+--------------------------------------------------------------------------------
+[BAGIAN A] KODE CMD UNTUK MENJALANKAN TESTING SAJA (TANPA REPORT)
+--------------------------------------------------------------------------------
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\03_functional_appium
+   pytest test_functional_appium.py -v
+
+
+--------------------------------------------------------------------------------
+[BAGIAN B] KODE CMD TERPISAH UNTUK MEMBUAT / DOWNLOAD FILE REPORT HTML
+--------------------------------------------------------------------------------
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\03_functional_appium
+   pytest test_functional_appium.py -v --html=reports\functional_appium_report.html --self-contained-html
+
+Lokasi file report:
+   03_functional_appium\reports\functional_appium_report.html
+================================================================================

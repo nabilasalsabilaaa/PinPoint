@@ -149,13 +149,11 @@ class CropRotateImageView @JvmOverloads constructor(
         val cy = height / 2f
         val radius = getCropRadius()
 
-        // Gambar layer gelap di luar lingkaran crop
         val saveCount = canvas.saveLayer(0f, 0f, width.toFloat(), height.toFloat(), null)
         canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), overlayPaint)
         canvas.drawCircle(cx, cy, radius, clearPaint)
         canvas.restoreToCount(saveCount)
 
-        // Garis bantu grid 3x3 di dalam lingkaran crop
         val left = cx - radius
         val top = cy - radius
         val right = cx + radius
@@ -171,7 +169,6 @@ class CropRotateImageView @JvmOverloads constructor(
         canvas.drawLine(left, top + step * 2, right, top + step * 2, gridPaint)
         canvas.restoreToCount(clipSave)
 
-        // Lingkaran border putih
         canvas.drawCircle(cx, cy, radius, borderPaint)
     }
 
@@ -232,7 +229,6 @@ class CropRotateImageView @JvmOverloads constructor(
         canvas.drawColor(Color.WHITE)
 
         val exportMatrix = Matrix(imageMatrix)
-        // Geser sehingga kiri-atas area crop berada di (0,0) lalu skalakan ke outputSize
         exportMatrix.postTranslate(-cropLeft, -cropTop)
         val scaleFactor = outputSize.toFloat() / cropDiameter
         exportMatrix.postScale(scaleFactor, scaleFactor)

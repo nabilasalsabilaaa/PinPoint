@@ -27,7 +27,6 @@ class KategoriActivity : AppCompatActivity() {
     private lateinit var rvCategoryList: RecyclerView
     private lateinit var tvStatCategoryActive: TextView
     private lateinit var tvStatTotalReportsCategory: TextView
-    
     private lateinit var categoryAdapter: CategoryAdapter
 
     private var globalCategories: List<CategoryDto> = emptyList()
@@ -100,8 +99,7 @@ class KategoriActivity : AppCompatActivity() {
             globalCategories
         } else {
             globalCategories.filter {
-                (it.name?.contains(query, ignoreCase = true) == true) || 
-                (it.code?.contains(query, ignoreCase = true) == true)
+                (it.name?.contains(query, ignoreCase = true) == true) ||                (it.code?.contains(query, ignoreCase = true) == true)
             }
         }
         categoryAdapter.updateData(filteredCategories)

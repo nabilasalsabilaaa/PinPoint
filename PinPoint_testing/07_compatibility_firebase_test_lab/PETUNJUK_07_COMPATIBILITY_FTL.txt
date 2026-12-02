@@ -1,0 +1,45 @@
+================================================================================
+         PETUNJUK 07: COMPATIBILITY TESTING (FIREBASE TEST LAB - NFR 13/14)
+================================================================================
+
+PENJELASAN SINGKAT:
+Menguji kompatibilitas aplikasi PinPoint pada berbagai model HP, resolusi layar,
+dan versi OS Android berbeda di cloud milik Google menggunakan APK Debug dan
+APK Espresso yang sudah dibangun.
+
+LOKASI APK YANG SIAP DIUJI:
+1) App APK  : PinPoint_frontend\app\build\outputs\apk\debug\app-debug.apk
+2) Test APK : PinPoint_frontend\app\build\outputs\apk\androidTest\debug\app-debug-androidTest.apk
+
+(Jika ingin mem-build ulang APK terbaru lewat CMD):
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_frontend
+   gradlew.bat assembleDebug assembleDebugAndroidTest
+
+
+--------------------------------------------------------------------------------
+CARA TERMUDAH (TANPA INSTALL TOOLS TAMBAHAN — LEWAT WEB FIREBASE GRATIS)
+--------------------------------------------------------------------------------
+1. Buka https://console.firebase.google.com/ -> Buat/pilih project gratis (Spark).
+2. Di menu kiri pilih: Run -> Test Lab -> klik "Run a test" -> pilih "Instrumentation".
+3. Upload "app-debug.apk" pada kolom App APK, dan "app-debug-androidTest.apk"
+   pada kolom Test APK -> klik Continue.
+4. Klik "Customize" perangkat, pilih 3 kombinasi berbeda (misal Android 9/API 28,
+   Android 11/API 30, dan Android 13/API 33) -> klik "Start X tests".
+5. Setelah selesai, halaman hasil akan menampilkan status Passed, Video rekaman
+   tiap HP, Screenshot, dan Logcat!
+
+
+--------------------------------------------------------------------------------
+[BAGIAN A] KODE CMD MENJALANKAN LEWAT CLI (OPSIONAL JIKA PAKAI GCLOUD SDK)
+--------------------------------------------------------------------------------
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\07_compatibility_firebase_test_lab
+   run_firebase_test_lab.bat
+
+
+--------------------------------------------------------------------------------
+[BAGIAN B] KODE CMD TERPISAH UNTUK DOWNLOAD FILE REPORT DARI CLOUD STORAGE
+--------------------------------------------------------------------------------
+(Ganti NAMA_BUCKET_HASIL dengan link GCS bucket yang tampil di Firebase Console):
+   mkdir "C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\07_compatibility_firebase_test_lab\reports" 2>nul
+   gsutil -m cp -r gs://NAMA_BUCKET_HASIL/* "C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\07_compatibility_firebase_test_lab\reports\"
+================================================================================

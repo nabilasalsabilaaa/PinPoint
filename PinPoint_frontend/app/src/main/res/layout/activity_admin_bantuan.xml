@@ -12,7 +12,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -39,7 +38,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Section 1: Pertanyaan Sering Diajukan (FAQ Accordion) -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -63,7 +61,6 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <!-- FAQ 1 -->
                 <LinearLayout
                     android:id="@+id/faqHeader1"
                     android:layout_width="match_parent"
@@ -107,7 +104,6 @@
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F1F5F9" />
 
-                <!-- FAQ 2 -->
                 <LinearLayout
                     android:id="@+id/faqHeader2"
                     android:layout_width="match_parent"
@@ -151,7 +147,6 @@
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F1F5F9" />
 
-                <!-- FAQ 3 -->
                 <LinearLayout
                     android:id="@+id/faqHeader3"
                     android:layout_width="match_parent"
@@ -195,7 +190,6 @@
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F1F5F9" />
 
-                <!-- FAQ 4 -->
                 <LinearLayout
                     android:id="@+id/faqHeader4"
                     android:layout_width="match_parent"
@@ -239,7 +233,6 @@
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F1F5F9" />
 
-                <!-- FAQ 5 -->
                 <LinearLayout
                     android:id="@+id/faqHeader5"
                     android:layout_width="match_parent"
@@ -284,7 +277,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Section 2: Call Center & Layanan Pengaduan Teknis -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

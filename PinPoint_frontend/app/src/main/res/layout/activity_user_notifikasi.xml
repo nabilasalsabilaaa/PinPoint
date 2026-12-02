@@ -21,7 +21,6 @@
             android:paddingHorizontal="16dp"
             android:paddingTop="20dp">
 
-            <!-- 1. Header Judul -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -40,7 +39,6 @@
                 android:lineSpacingExtra="2dp"
                 android:layout_marginBottom="16dp" />
 
-            <!-- 2. Filter Chips Horizontal -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -113,7 +111,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Navigation Bar User -->
     <include
         android:id="@+id/bottomNavContainer"
         layout="@layout/layout_user_bottom_nav"

@@ -12,7 +12,6 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- Tombol Back Standar 36dp x 36dp -->
         <ImageView
             android:id="@+id/btnBackOtp"
             android:layout_width="36dp"
@@ -23,7 +22,6 @@
             app:tint="#0B1C30"
             android:layout_marginBottom="24dp" />
 
-        <!-- Ilustrasi / Badge Ikon Email OTP -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -79,7 +77,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Kartu Input 6 Digit OTP -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -194,7 +191,6 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- Countdown Timer 15 Menit -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -221,7 +217,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Tombol Verifikasi OTP -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnVerifyOtp"
             android:layout_width="match_parent"
@@ -234,7 +229,6 @@
             android:textStyle="bold"
             android:layout_marginBottom="16dp" />
 
-        <!-- Kirim Ulang OTP -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

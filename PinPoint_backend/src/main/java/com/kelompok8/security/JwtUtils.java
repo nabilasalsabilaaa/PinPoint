@@ -10,9 +10,7 @@ import java.util.Date;
 public class JwtUtils {
     private final String jwtSecretString = "PinPointBackendSecretKeyForJwtAuthenticationSecurity2026SecureKey!";
     private final Key jwtSecret = Keys.hmacShaKeyFor(jwtSecretString.getBytes());
-    
-    private final int jwtExpirationMs = 86400000; 
-
+    private final int jwtExpirationMs = 86400000;
     public String generateJwtToken(String email, String role) {
         return Jwts.builder()
                 .setSubject(email)

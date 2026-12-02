@@ -39,7 +39,6 @@ class BantuanActivity : AppCompatActivity() {
             FaqItem(findViewById(R.id.faqHeader5), findViewById(R.id.tvFaqAnswer5), findViewById(R.id.ivFaqArrow5))
         )
 
-        // Set initial arrow rotation
         faqItems.forEach { item ->
             item.arrow.rotation = if (item.answer.visibility == View.VISIBLE) 180f else 0f
             item.header.setOnClickListener {

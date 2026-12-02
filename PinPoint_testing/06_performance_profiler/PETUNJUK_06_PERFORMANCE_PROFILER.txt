@@ -1,0 +1,44 @@
+================================================================================
+            PETUNJUK 06: PERFORMANCE TESTING (ANDROID PROFILER & API)
+================================================================================
+
+PENJELASAN SINGKAT:
+Menguji kinerja aplikasi dari sisi perangkat Android (CPU, RAM/Memory, Network)
+menggunakan Android Studio Profiler, serta kecepatan & beban paralel server
+menggunakan test_performance_benchmark.py (NFR-01 & NFR-03).
+
+
+--------------------------------------------------------------------------------
+[BAGIAN 1] CARA PENGUJIAN DI ANDROID STUDIO PROFILER (DEVICE PERFORMANCE)
+--------------------------------------------------------------------------------
+1. Buka project PinPoint_frontend di Android Studio, nyalakan Emulator/HP.
+2. Klik menu bawah "Profiler" (atau View -> Tool Windows -> Profiler).
+3. Klik ikon (+) -> pilih perangkat Anda -> pilih proses "com.example.pinpoint"
+   (atau klik tombol "Profile 'app'" berbentuk ikon jam di toolbar atas).
+4. Lakukan 2 skenario uji di layar HP sambil mengamati grafik real-time:
+   - Skenario A: Buka Dashboard & geser/filter Google Maps (catat puncak CPU %
+     dan pemakaian Memory MB).
+   - Skenario B: Buka menu Lapor, pilih foto, dan kirim laporan (amati grafik
+     Network & Memory).
+
+CARA SIMPAN / EXPORT REPORT DARI ANDROID PROFILER:
+- Pada track CPU atau Memory, klik "Record" selama 10 detik -> klik "Stop" ->
+  klik ikon "Export / Save" (panah bawah di panel kiri sesi) -> simpan file
+  rekaman (.trace / .hprof) atau screenshot grafik ke folder:
+    PinPoint_testing\06_performance_profiler\reports\
+
+
+--------------------------------------------------------------------------------
+[BAGIAN 2A] KODE CMD BENCHMARK KECEPATAN & BEBAN PARALEL (TANPA REPORT)
+--------------------------------------------------------------------------------
+(Pastikan Backend Spring Boot menyala di port 8081)
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\06_performance_profiler
+   pytest test_performance_benchmark.py -v
+
+
+--------------------------------------------------------------------------------
+[BAGIAN 2B] KODE CMD TERPISAH UNTUK MEMBUAT FILE REPORT HTML BENCHMARK
+--------------------------------------------------------------------------------
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\06_performance_profiler
+   pytest test_performance_benchmark.py -v --html=reports\performance_benchmark_report.html --self-contained-html
+================================================================================

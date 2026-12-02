@@ -51,7 +51,6 @@ public class User {
     @JsonAlias({"photoUrl", "fotoProfil"})
     private String fotoProfil;
 
-    // Helper untuk integrasi AuthService, Filter & Frontend DTO (1 = ADMIN, 2 = USER, 3 = PEMERINTAH)
     public String getRole() {
         if (idRole != null && idRole == 1L) return "ADMIN";
         if (idRole != null && idRole == 3L) return "PEMERINTAH";
@@ -77,9 +76,7 @@ public class User {
         }
     }
 
-    public boolean isActive() { 
-        return "ACTIVE".equalsIgnoreCase(statusAkun); 
-    }
+    public boolean isActive() {        return "ACTIVE".equalsIgnoreCase(statusAkun);    }
 
     @JsonProperty("aktif")
     public boolean getAktif() {
@@ -116,7 +113,6 @@ public class User {
         this.fotoProfil = fotoProfil;
     }
 
-    // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public Long getIdRole() { return idRole; }

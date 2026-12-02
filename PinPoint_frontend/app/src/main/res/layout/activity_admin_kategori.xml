@@ -6,7 +6,6 @@
     android:layout_height="match_parent"
     android:background="#F6F8FC">
 
-    <!-- Bottom Navigation Bar -->
     <include
         android:id="@+id/bottomNavContainer"
         layout="@layout/layout_admin_bottom_nav"
@@ -14,7 +13,6 @@
         android:layout_height="96dp"
         android:layout_alignParentBottom="true" />
 
-    <!-- Konten Utama -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -23,7 +21,6 @@
         android:paddingHorizontal="16dp"
         android:paddingTop="24dp">
 
-        <!-- Header Judul -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -33,7 +30,6 @@
             android:textSize="22sp"
             android:textStyle="bold" />
 
-        <!-- Card Statistik -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -121,7 +117,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Search Bar -->
         <EditText
             android:id="@+id/etSearchCategory"
             android:layout_width="match_parent"
@@ -137,7 +132,6 @@
             android:textColorHint="#94A3B8"
             android:textSize="13sp" />
 
-        <!-- Segmen List Kategori -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvCategoryList"
             android:layout_width="match_parent"
@@ -149,7 +143,6 @@
 
     </LinearLayout>
 
-    <!-- Floating Action Button -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/btnAddCategoryFAB"
         android:layout_width="wrap_content"

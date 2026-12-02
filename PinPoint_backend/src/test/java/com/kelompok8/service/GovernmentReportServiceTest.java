@@ -46,7 +46,7 @@ class GovernmentReportServiceTest {
     void updateStatusProcess_throwsWhenReportAlreadyCompleted() {
         Laporan selesai = new Laporan();
         selesai.setId(10L);
-        selesai.setIdStatus(5L); // Selesai
+        selesai.setIdStatus(5L);
 
         when(laporanRepository.findById(10L)).thenReturn(Optional.of(selesai));
 
@@ -62,7 +62,7 @@ class GovernmentReportServiceTest {
     void completeReportWithEvidence_throwsWhenReportAlreadyCompleted() {
         Laporan selesai = new Laporan();
         selesai.setId(11L);
-        selesai.setIdStatus(5L); // Selesai
+        selesai.setIdStatus(5L);
 
         when(laporanRepository.findById(11L)).thenReturn(Optional.of(selesai));
 
@@ -79,7 +79,7 @@ class GovernmentReportServiceTest {
         Laporan verified = new Laporan();
         verified.setId(12L);
         verified.setIdUser(15L);
-        verified.setIdStatus(2L); // Terverifikasi
+        verified.setIdStatus(2L);
         verified.setJudul("Lampu Jalan Mati");
 
         User govUser = new User();

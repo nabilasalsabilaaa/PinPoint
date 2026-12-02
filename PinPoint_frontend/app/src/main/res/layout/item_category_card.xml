@@ -14,7 +14,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Baris Atas: Ikon, Judul, & Badge Status -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -59,7 +58,6 @@
                 android:textStyle="bold" />
         </RelativeLayout>
 
-        <!-- Deskripsi Kategori -->
         <TextView
             android:id="@+id/tvCategoryDescription"
             android:layout_width="match_parent"
@@ -69,7 +67,6 @@
             android:textSize="12sp"
             android:layout_marginBottom="12dp" />
 
-        <!-- Kotak Beban Berjalan -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -97,7 +94,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Baris Bawah: ID Kategori & Aksi -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">

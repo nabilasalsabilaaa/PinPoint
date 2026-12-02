@@ -1,0 +1,37 @@
+================================================================================
+              PETUNJUK 05: INTEGRATION TESTING (ESPRESSO & PYTEST)
+================================================================================
+
+PENJELASAN SINGKAT:
+Menguji integrasi kerja sama antar-modul aplikasi dari 2 sisi:
+1) Integrasi Modul Client (Espresso - RoleRoutingIntegrationEspressoTest.kt):
+   Menguji integrasi Sesi Role (USER/ADMIN/PEMERINTAH) -> Router MainActivity ->
+   Dashboard masing-masing aktor -> perpindahan tab Bottom Navbar.
+2) Integrasi Lintas-Aktor (test_integration_cross_actor.py):
+   Menguji sinkronisasi data dari Modul User -> Modul Admin -> Modul Pemerintah
+   -> Modul Notifikasi (dilengkapi auto-cleanup laporan).
+
+
+--------------------------------------------------------------------------------
+[BAGIAN A] KODE CMD UNTUK MENJALANKAN TESTING SAJA
+--------------------------------------------------------------------------------
+1) Jalankan Integrasi Modul Client (Espresso — pastikan Emulator menyala):
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_frontend
+   gradlew.bat connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.package=com.example.pinpoint.integration
+
+2) Jalankan Integrasi Lintas-Aktor (pastikan Backend Spring Boot menyala):
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\05_integration_testing
+   pytest test_integration_cross_actor.py -v
+
+
+--------------------------------------------------------------------------------
+[BAGIAN B] KODE CMD TERPISAH UNTUK MEMBUAT / MENGAMBIL FILE REPORT HTML
+--------------------------------------------------------------------------------
+1) Ambil report HTML Integrasi Client Espresso:
+   mkdir "C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\05_integration_testing\reports\espresso_integration" 2>nul
+   xcopy /E /I /Y "C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_frontend\app\build\reports\androidTests\connected\debug" "C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\05_integration_testing\reports\espresso_integration"
+
+2) Buat report HTML Integrasi Lintas-Aktor:
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\05_integration_testing
+   pytest test_integration_cross_actor.py -v --html=reports\integration_cross_actor_report.html --self-contained-html
+================================================================================

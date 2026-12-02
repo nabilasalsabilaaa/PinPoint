@@ -12,7 +12,6 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.*
 import java.util.concurrent.TimeUnit
 
-// --- AUTH DTO ---
 data class LoginRequest(
     @SerializedName("identifier") val identifier: String,
     @SerializedName("password") val password: String
@@ -60,7 +59,6 @@ data class ResetPasswordWithOtpRequest(
     @SerializedName("newPassword") val newPassword: String
 )
 
-// --- ADMIN DTO ---
 data class DashboardStatsDto(
     @SerializedName("totalReports") val totalReports: Int = 0,
     @SerializedName(value = "unverifiedReports", alternate = ["pendingReports"]) val unverifiedReports: Int = 0,
@@ -268,7 +266,6 @@ data class UserAccountDto(
     }
 }
 
-// --- WARGA / USER DTO ---
 data class LaporanResponse(
     val id: Long? = null,
     val idUser: Long? = null,
@@ -412,7 +409,6 @@ data class BuktiPerbaikanResponse(
 )
 
 interface ApiService {
-    // --- AUTH ---
     @POST("api/auth/login")
     fun login(@Body request: LoginRequest): Call<LoginResponse>
 
@@ -434,7 +430,6 @@ interface ApiService {
     @POST("api/auth/forgot-password")
     fun resetPasswordWithOtp(@Body request: ResetPasswordWithOtpRequest): Call<ResponseBody>
 
-    // --- DASHBOARD & REPORTS ---
     @GET("api/admin/dashboard/stats")
     fun getDashboardStats(@Header("Authorization") token: String): Call<DashboardStatsDto>
 
@@ -458,7 +453,6 @@ interface ApiService {
         @Body request: RejectReportRequest
     ): Call<Void>
 
-    // --- GOVERNMENT REPORTS ---
     @GET("api/government/reports")
     fun getGovernmentReports(@Header("Authorization") token: String): Call<List<ReportDto>>
 
@@ -476,7 +470,6 @@ interface ApiService {
         @Body request: GovernmentCompleteRequest
     ): Call<ReportDto>
 
-    // --- CATEGORY ---
     @GET("api/categories")
     fun getAllCategories(@Header("Authorization") token: String): Call<List<CategoryDto>>
 
@@ -489,7 +482,6 @@ interface ApiService {
     @DELETE("api/categories/{id}")
     fun deleteCategory(@Header("Authorization") token: String, @Path("id") id: Long): Call<Void>
 
-    // --- USERS ---
     @GET("api/admin/users")
     fun getAllUsers(
         @Header("Authorization") token: String,
@@ -519,7 +511,6 @@ interface ApiService {
     @POST("api/admin/change-password")
     fun changePassword(@Header("Authorization") token: String, @Body request: ChangePasswordRequest): Call<ResponseBody>
 
-    // --- WARGA / USER ENDPOINTS ---
     @GET("api/categories")
     fun getCategories(): Call<List<KategoriResponse>>
 
@@ -564,8 +555,7 @@ interface ApiService {
 }
 
 object ApiClient {
-    // Ganti IP di bawah ini jika IP laptop berubah
-    const val BASE_URL = "http://172.29.173.86:8081/"
+    const val BASE_URL = "http://10.21.106.86:8081/"
 
     fun resolveImageUrl(raw: String?): String? {
         if (raw.isNullOrBlank()) return null

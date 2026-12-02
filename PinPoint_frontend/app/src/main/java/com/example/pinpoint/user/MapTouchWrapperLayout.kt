@@ -5,10 +5,6 @@ import android.util.AttributeSet
 import android.view.MotionEvent
 import android.widget.FrameLayout
 
-/**
- * Wrapper FrameLayout untuk Google MapView di dalam ScrollView.
- * Mencegah ScrollView mengambil alih sentuhan saat pengguna menggeser atau mencubit peta.
- */
 class MapTouchWrapperLayout @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,

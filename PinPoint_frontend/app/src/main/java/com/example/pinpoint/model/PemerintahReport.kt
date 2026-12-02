@@ -8,7 +8,7 @@ data class PemerintahReport(
     val title: String,
     val location: String,
     val imageUrl: String,
-    val status: String, // "TERVERIFIKASI", "DIPROSES", "SELESAI"
+    val status: String,
     val footerTag: String,
     val actionText: String = "Detail & Tindak Lanjut",
     val isPrimaryButton: Boolean = true

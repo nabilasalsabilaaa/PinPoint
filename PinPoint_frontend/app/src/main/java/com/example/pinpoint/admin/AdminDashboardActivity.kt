@@ -67,12 +67,10 @@ class AdminDashboardActivity : AppCompatActivity(), OnMapReadyCallback {
     private var adminMapRepairFilterMode: String = "ALL"
     private var hideAdminInfoWindowRunnable: Runnable? = null
 
-    // Google Maps SDK & Lokasi Admin
     private var googleMap: GoogleMap? = null
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private var hasCenteredAdminMap = false
 
-    // Auto-refresh laporan di dashboard admin secara real-time
     private val autoRefreshHandler = android.os.Handler(android.os.Looper.getMainLooper())
     private val autoRefreshRunnable = object : Runnable {
         override fun run() {
@@ -95,7 +93,6 @@ class AdminDashboardActivity : AppCompatActivity(), OnMapReadyCallback {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Pembatasan Role: Hanya Role 1 (ADMIN) yang diizinkan mengakses modul Admin
         val sharedPreferences = getSharedPreferences("UserSession", MODE_PRIVATE)
         val idRole = sharedPreferences.getLong("KEY_ID_ROLE", -1L)
         val roleStr = (sharedPreferences.getString("KEY_ROLE", "") ?: "").uppercase()
@@ -126,7 +123,6 @@ class AdminDashboardActivity : AppCompatActivity(), OnMapReadyCallback {
         tvSeeAllReports.setOnClickListener { openVerify() }
         btnCheckCritical.setOnClickListener { openVerify() }
 
-        // Setup Google Maps Persebaran Laporan
         val mapFragment = supportFragmentManager.findFragmentById(R.id.adminMapFragment) as? SupportMapFragment
         mapFragment?.getMapAsync(this)
 

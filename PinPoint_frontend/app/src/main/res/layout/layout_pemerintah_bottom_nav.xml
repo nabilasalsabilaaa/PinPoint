@@ -9,7 +9,6 @@
     android:paddingStart="12dp"
     android:paddingEnd="12dp">
 
-    <!-- Background Bar Putih Melengkung (Floating Navbar Selaras Admin) -->
     <View
         android:layout_width="0dp"
         android:layout_height="68dp"
@@ -20,7 +19,6 @@
         app:layout_constraintRight_toRightOf="parent"
         android:layout_marginBottom="12dp" />
 
-    <!-- 1. Menu Beranda -->
     <LinearLayout
         android:id="@+id/navPemerintahHome"
         android:layout_width="0dp"
@@ -54,7 +52,6 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- 2. Menu Peta -->
     <LinearLayout
         android:id="@+id/navPemerintahMap"
         android:layout_width="0dp"
@@ -87,7 +84,6 @@
             android:textSize="10sp" />
     </LinearLayout>
 
-    <!-- 3. Menu Riwayat -->
     <LinearLayout
         android:id="@+id/navPemerintahHistory"
         android:layout_width="0dp"
@@ -120,7 +116,6 @@
             android:textSize="10sp" />
     </LinearLayout>
 
-    <!-- 4. Menu Profil -->
     <LinearLayout
         android:id="@+id/navPemerintahProfile"
         android:layout_width="0dp"

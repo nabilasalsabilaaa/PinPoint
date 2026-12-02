@@ -30,7 +30,6 @@
                 android:textStyle="bold"
                 android:layout_marginBottom="16dp" />
 
-            <!-- 1. Kartu Header Profil Utama Minimalis (Selaras dengan Admin & Pemerintah) -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -46,7 +45,6 @@
                     android:gravity="center"
                     android:padding="20dp">
 
-                    <!-- Avatar Foto dengan Tombol Edit (Crop & Rotasi) -->
                     <RelativeLayout
                         android:layout_width="88dp"
                         android:layout_height="88dp"
@@ -116,7 +114,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- 2. Kartu Kelompok Menu Minimalis (Selaras dengan Admin & Pemerintah) -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -130,7 +127,6 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Menu 1: Biodata Diri -->
                     <RelativeLayout
                         android:id="@+id/menuBiodata"
                         android:layout_width="match_parent"
@@ -177,7 +173,6 @@
                         android:background="#F1F5F9"
                         android:layout_marginStart="66dp" />
 
-                    <!-- Menu 2: Keamanan Akun -->
                     <RelativeLayout
                         android:id="@+id/menuKeamanan"
                         android:layout_width="match_parent"
@@ -224,7 +219,6 @@
                         android:background="#F1F5F9"
                         android:layout_marginStart="66dp" />
 
-                    <!-- Menu 3: Pusat Bantuan & FAQ -->
                     <RelativeLayout
                         android:id="@+id/menuBantuan"
                         android:layout_width="match_parent"
@@ -271,7 +265,6 @@
                         android:background="#F1F5F9"
                         android:layout_marginStart="66dp" />
 
-                    <!-- Menu 4: Tentang Aplikasi -->
                     <RelativeLayout
                         android:id="@+id/menuTentang"
                         android:layout_width="match_parent"
@@ -315,7 +308,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- 4. Tombol Logout (Selaras dengan Admin & Pemerintah) -->
             <Button
                 android:id="@+id/btnLogoutUser"
                 android:layout_width="match_parent"
@@ -331,7 +323,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Navigation Bar User -->
     <include
         android:id="@+id/bottomNavContainer"
         layout="@layout/layout_user_bottom_nav"

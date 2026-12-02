@@ -17,7 +17,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- ID Laporan & Badge Status -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -49,7 +48,6 @@
                 android:textStyle="bold" />
         </RelativeLayout>
 
-        <!-- Nama Pelapor & Waktu -->
         <TextView
             android:id="@+id/tvReportReporterAndDate"
             android:layout_width="wrap_content"
@@ -59,7 +57,6 @@
             android:textSize="11sp"
             android:layout_marginBottom="8dp" />
 
-        <!-- Kategori -->
         <TextView
             android:id="@+id/tvReportCategoryBadge"
             android:layout_width="wrap_content"
@@ -73,7 +70,6 @@
             android:textStyle="bold"
             android:layout_marginBottom="10dp" />
 
-        <!-- Konten: Judul & Foto -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -122,7 +118,6 @@
             </androidx.cardview.widget.CardView>
         </LinearLayout>
 
-        <!-- Lokasi & Tombol Peta -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -170,7 +165,6 @@
                 android:textStyle="bold" />
         </RelativeLayout>
 
-        <!-- Tombol Aksi -->
         <LinearLayout
             android:id="@+id/llReportActions"
             android:layout_width="match_parent"

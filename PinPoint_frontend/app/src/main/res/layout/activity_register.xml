@@ -27,7 +27,6 @@
             android:paddingTop="64dp"
             android:paddingBottom="32dp">
 
-            <!-- Header Title -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -55,7 +54,6 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- Main Form Container -->
             <LinearLayout
                 android:id="@+id/llFormContainer"
                 android:layout_width="match_parent"
@@ -65,7 +63,6 @@
                 android:orientation="vertical"
                 android:padding="24dp">
 
-                <!-- Full Name Field -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -94,7 +91,6 @@
                         android:textSize="14sp" />
                 </LinearLayout>
 
-                <!-- Email Field -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -132,7 +128,6 @@
                         android:textSize="10sp" />
                 </LinearLayout>
 
-                <!-- Phone Field -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -162,7 +157,6 @@
                         android:textSize="14sp" />
                 </LinearLayout>
 
-                <!-- Password Field -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -208,7 +202,6 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Confirm Password Field -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -245,7 +238,6 @@
                             android:textColor="#737784"
                             android:textSize="14sp" />
 
-                        <!-- Indikator Status Cocok / Tidak (Centang Hijau / Silang Merah) -->
                         <ImageView
                             android:id="@+id/ivPasswordMatchIcon"
                             android:layout_width="22dp"
@@ -254,7 +246,6 @@
                             android:visibility="gone"
                             android:scaleType="centerInside" />
 
-                        <!-- Ikon mata konfirmasi password -->
                         <ImageView
                             android:id="@+id/ivConfirmPasswordVisibility"
                             android:layout_width="24dp"
@@ -264,7 +255,6 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Terms and Conditions -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -272,7 +262,6 @@
                     android:layout_marginBottom="24dp"
                     android:gravity="center_vertical">
 
-                    <!-- Checkbox Aktif -->
                     <CheckBox
                         android:id="@+id/cbTerms"
                         android:layout_width="wrap_content"
@@ -280,7 +269,6 @@
                         android:layout_marginEnd="4dp"
                         android:background="@null" />
 
-                    <!-- Teks dengan Syarat & Ketentuan / Kebijakan Privasi Warna Biru -->
                     <TextView
                         android:id="@+id/tvTermsConditions"
                         android:layout_width="match_parent"
@@ -291,7 +279,6 @@
                         android:lineSpacingExtra="4dp" />
                 </LinearLayout>
 
-                <!-- Sign Up Button -->
                 <LinearLayout
                     android:id="@+id/btnWrapperSignUp"
                     android:layout_width="match_parent"
@@ -312,7 +299,6 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- Login Link -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

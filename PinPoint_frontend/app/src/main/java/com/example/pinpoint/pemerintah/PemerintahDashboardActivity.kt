@@ -110,10 +110,6 @@ class PemerintahDashboardActivity : AppCompatActivity(), OnMapReadyCallback {
         val mapFragment = supportFragmentManager.findFragmentById(R.id.pemerintahDashboardMapFragment) as? SupportMapFragment
         mapFragment?.getMapAsync(this)
 
-        findViewById<View>(R.id.btnCallTeam)?.setOnClickListener {
-            Toast.makeText(this, "Menghubungi Tim Siaga Respon Cepat...", Toast.LENGTH_SHORT).show()
-        }
-
         loadGovernmentDashboardData()
     }
 

@@ -34,7 +34,6 @@ class BiodataActivity : AppCompatActivity() {
         etEmail.setText(if (currentEmail.isNotBlank()) currentEmail else "-")
         etPhone.setText(if (!currentPhone.isNullOrBlank()) currentPhone else "Memuat nomor telepon...")
 
-        // Pastikan nomor telepon & email sinkron dari database jika belum tersimpan
         ApiClient.fetchWithFallback(
             callFactory = { api -> api.getAllUsers(token, null) },
             onResponse = { _, response ->

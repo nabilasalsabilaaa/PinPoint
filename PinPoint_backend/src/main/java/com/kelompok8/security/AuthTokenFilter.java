@@ -31,21 +31,18 @@ public class AuthTokenFilter extends OncePerRequestFilter {
             String jwt = parseJwt(request);
             if (jwt != null && jwtUtils.validateToken(jwt)) {
                 String email = jwtUtils.getEmailFromToken(jwt);
-                String role = jwtUtils.getRoleFromToken(jwt); // Ambil string role langsung dari token JWT
+                String role = jwtUtils.getRoleFromToken(jwt);
 
                 Optional<User> userOpt = userRepository.findByEmail(email);
                 if (userOpt.isPresent() && role != null) {
                     String authority = role.toUpperCase().startsWith("ROLE_")
                             ? role.toUpperCase()
                             : "ROLE_" + role.toUpperCase();
-                    // Menetapkan role user ke dalam Security Context dengan prefix "ROLE_"
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(
                                     email, null, List.of(() -> authority));
-                    
                     authentication.setDetails(
                             new WebAuthenticationDetailsSource().buildDetails(request));
-                    
                     SecurityContextHolder.getContext().setAuthentication(authentication);
                 }
             }

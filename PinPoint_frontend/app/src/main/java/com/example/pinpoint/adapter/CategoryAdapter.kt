@@ -41,7 +41,6 @@ class CategoryAdapter(
         holder.tvCategoryDescription.text = category.description ?: "-"
         holder.tvReportCount.text = "${category.connectedReportsCount ?: 0} laporan"
 
-        // Set Icon based on iconName
         val iconName = category.iconName?.lowercase() ?: "jalan"
         val iconResId = when (iconName) {
             "jalan" -> R.drawable.jalan

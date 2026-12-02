@@ -160,8 +160,6 @@ class PemerintahDetailTaskActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Buka halaman peta Pemerintah dan minta halaman tersebut langsung membuat rute
-            // menuju laporan yang sedang dibuka ini.
             val navigationIntent = Intent(this, PemerintahMapActivity::class.java).apply {
                 putExtra(
                     PemerintahMapActivity.EXTRA_OPEN_ROUTE_REPORT_ID,
@@ -300,7 +298,6 @@ class PemerintahDetailTaskActivity : AppCompatActivity() {
             }
         }
 
-        // Foto kondisi awal warga
         citizenPhotoUrls.clear()
         citizenPhotoUrls.addAll(report.resolvedPhotoUrls())
         if (citizenPhotoUrls.isNotEmpty()) {
@@ -315,7 +312,6 @@ class PemerintahDetailTaskActivity : AppCompatActivity() {
             ivConditionBefore.setImageResource(R.drawable.sampul)
         }
 
-        // Jika sudah ada catatan / bukti pengerjaan sebelumnya dari database
         val existingNotes = report.resolvedEvidenceNotes()
         if (existingNotes.isNotBlank() && etWorkNotes.text.isNullOrBlank()) {
             etWorkNotes.setText(existingNotes)
@@ -334,7 +330,6 @@ class PemerintahDetailTaskActivity : AppCompatActivity() {
             ivConditionAfter.setImageResource(R.drawable.sampul)
         }
 
-        // Jika laporan sudah ditandai selesai, kunci form & hilangkan tombol aksi agar tidak bisa diedit kembali
         isReportCompleted = report.resolvedStatusKey() == "SELESAI"
         applyCompletedReadOnlyState(isReportCompleted)
     }

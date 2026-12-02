@@ -18,7 +18,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findFirstByNoTeleponIn(Collection<String> noTelepons);
     List<User> findAllByNoTeleponIn(Collection<String> noTelepons);
 
-    // Gunakan query eksplisit ini agar pencarian hibrida email / no_telepon 100% akurat
     @Query("SELECT u FROM User u WHERE LOWER(u.email) = LOWER(:email) OR u.noTelepon = :noTelepon")
     Optional<User> findByEmailOrNoTelepon(@Param("email") String email, @Param("noTelepon") String noTelepon);
 

@@ -113,16 +113,9 @@ class AddKategoriActivity : AppCompatActivity() {
         }
 
         val token = "Bearer " + getSharedPreferences("UserSession", MODE_PRIVATE).getString("KEY_TOKEN", "")
-        
-        // Buat objek DTO tanpa ID dan count agar backend tidak error saat validasi
         val newCategory = CategoryDto(
-            id = null, 
-            code = code, 
-            name = name, 
-            iconName = selectedIconName,
-            description = desc, 
-            isActive = true, 
-            connectedReportsCount = 0
+            id = null,            code = code,            name = name,            iconName = selectedIconName,
+            description = desc,            isActive = true,            connectedReportsCount = 0
         )
 
         ApiClient.instance.createCategory(token, newCategory).enqueue(object : Callback<CategoryDto> {
@@ -131,7 +124,6 @@ class AddKategoriActivity : AppCompatActivity() {
                     Toast.makeText(this@AddKategoriActivity, "Kategori berhasil dibuat", Toast.LENGTH_SHORT).show()
                     finish()
                 } else {
-                    // Tampilkan pesan error asli dari backend untuk debugging
                     val errorMsg = response.errorBody()?.string() ?: "Gagal membuat kategori"
                     Toast.makeText(this@AddKategoriActivity, "Error: $errorMsg", Toast.LENGTH_LONG).show()
                 }

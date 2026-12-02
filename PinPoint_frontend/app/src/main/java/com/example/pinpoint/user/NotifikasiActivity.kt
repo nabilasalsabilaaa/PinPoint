@@ -155,8 +155,6 @@ class NotifikasiActivity : AppCompatActivity() {
                         chipMasuk.text = "Laporan Masuk ($masukCount)"
                         chipVerifSelesai.text = "Verifikasi & Selesai ($verifSelesaiCount)"
 
-                        // Saat pengguna membuka halaman Notifikasi, tandai seluruh notifikasi sudah dibaca
-                        // sehingga tanda dot merah langsung hilang.
                         markAllLoadedNotificationsAsRead(token, allNotifications)
 
                         val tvNavBadge = findViewById<TextView?>(R.id.tvNavBadgeCount)

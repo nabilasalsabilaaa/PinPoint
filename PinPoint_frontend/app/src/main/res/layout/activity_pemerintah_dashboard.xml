@@ -7,7 +7,6 @@
     android:layout_height="match_parent"
     android:background="#F8F9FF">
 
-    <!-- Scrollable Content -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -23,7 +22,6 @@
             android:paddingHorizontal="16dp"
             android:paddingTop="24dp">
 
-            <!-- 1. Header Salam -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -49,7 +47,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- 2. Ringkasan Status Metric Cards (Horizontal Scroll) -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -62,7 +59,6 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                    <!-- Card 1: Perlu Aksi -->
                     <androidx.cardview.widget.CardView
                         android:layout_width="120dp"
                         android:layout_height="125dp"
@@ -121,7 +117,6 @@
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
-                    <!-- Card 2: Terverifikasi -->
                     <androidx.cardview.widget.CardView
                         android:layout_width="120dp"
                         android:layout_height="125dp"
@@ -164,7 +159,6 @@
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
-                    <!-- Card 3: Sedang Diproses -->
                     <androidx.cardview.widget.CardView
                         android:layout_width="120dp"
                         android:layout_height="125dp"
@@ -207,7 +201,6 @@
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
-                    <!-- Card 4: Selesai -->
                     <androidx.cardview.widget.CardView
                         android:layout_width="120dp"
                         android:layout_height="125dp"
@@ -252,7 +245,6 @@
                 </LinearLayout>
             </HorizontalScrollView>
 
-            <!-- 3. Filter Section Title -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -263,7 +255,6 @@
                 android:layout_marginStart="4dp"
                 android:layout_marginBottom="10dp" />
 
-            <!-- 4. Filter Chips Row -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -276,7 +267,6 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                    <!-- Chip 1: Semua -->
                     <TextView
                         android:id="@+id/chipFilterAll"
                         android:layout_width="wrap_content"
@@ -290,7 +280,6 @@
                         android:textStyle="bold"
                         android:layout_marginEnd="8dp" />
 
-                    <!-- Chip 2: Terverifikasi -->
                     <TextView
                         android:id="@+id/chipFilterVerified"
                         android:layout_width="wrap_content"
@@ -303,7 +292,6 @@
                         android:textSize="12sp"
                         android:layout_marginEnd="8dp" />
 
-                    <!-- Chip 3: Sedang Diproses -->
                     <TextView
                         android:id="@+id/chipFilterInProgress"
                         android:layout_width="wrap_content"
@@ -316,7 +304,6 @@
                         android:textSize="12sp"
                         android:layout_marginEnd="8dp" />
 
-                    <!-- Chip 4: Selesai -->
                     <TextView
                         android:id="@+id/chipFilterCompleted"
                         android:layout_width="wrap_content"
@@ -330,7 +317,6 @@
                 </LinearLayout>
             </HorizontalScrollView>
 
-            <!-- 4b. Peta Persebaran Tugas Pemerintah (Selaras dengan Dashboard User & Admin) -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardPemerintahDashboardMap"
                 android:layout_width="match_parent"
@@ -356,7 +342,6 @@
                             android:layout_height="match_parent" />
                     </com.example.pinpoint.user.MapTouchWrapperLayout>
 
-                    <!-- Top Left Row: Lokasi Saat Ini + Filter Belum/Sudah Diperbaiki (Scroll Horizontal, Tidak Menutupi Quick Access) -->
                     <HorizontalScrollView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -402,7 +387,6 @@
                                     android:maxLines="1" />
                             </LinearLayout>
 
-                            <!-- Filter Status Perbaikan (Di Samping Nama Kota) -->
                             <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -455,7 +439,6 @@
                         </LinearLayout>
                     </HorizontalScrollView>
 
-                    <!-- Floating Quick Access Controls (Atas ke Bawah: Pusatkan Lokasi, Zoom Out, Zoom In, Perluas Peta) -->
                     <LinearLayout
                         android:id="@+id/layoutQuickAccessGovMap"
                         android:layout_width="36dp"
@@ -537,7 +520,6 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- Floating Info Popup Saat Pin Diklik -->
                     <androidx.cardview.widget.CardView
                         android:id="@+id/cardGovSelectedPinPopup"
                         android:layout_width="match_parent"
@@ -618,7 +600,6 @@
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
-                    <!-- Overlay Info Bar Peta (Bawah) dengan Tombol Perluas Peta -->
                     <LinearLayout
                         android:id="@+id/barExpandGovDashboardMap"
                         android:layout_width="match_parent"
@@ -661,7 +642,6 @@
                 </RelativeLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Legenda Warna Pin (Di Bawah Peta, Kecil & Ringkas) -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -726,7 +706,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Empty State -->
             <TextView
                 android:id="@+id/tvEmptyPemerintahReports"
                 android:layout_width="match_parent"
@@ -740,99 +719,18 @@
                 android:visibility="gone"
                 android:layout_marginBottom="16dp" />
 
-            <!-- 5. Daftar Laporan (RecyclerView) -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvPemerintahReports"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
                 android:nestedScrollingEnabled="false"
                 tools:listitem="@layout/item_pemerintah_report_card"
                 tools:itemCount="3" />
 
-            <!-- 6. Callout Banner: Siaga Respon Cepat -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
-                app:cardBackgroundColor="#0B3C8C"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="20dp">
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_alignParentStart="true"
-                        android:layout_toStartOf="@id/btnCallTeam"
-                        android:layout_marginEnd="12dp">
-
-                        <FrameLayout
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:background="@drawable/bg_circle_blue_btn"
-                            android:backgroundTint="#1E4E9E"
-                            android:layout_marginEnd="12dp">
-
-                            <ImageView
-                                android:layout_width="22dp"
-                                android:layout_height="22dp"
-                                android:layout_gravity="center"
-                                android:src="@android:drawable/ic_menu_directions"
-                                app:tint="#FFFFFF" />
-                        </FrameLayout>
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Siaga Respon Cepat"
-                                android:textColor="#FFFFFF"
-                                android:textSize="15sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="Tim teknis siap ditugaskan ke lokasi laporan"
-                                android:textColor="#90CAF9"
-                                android:textSize="11sp" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/btnCallTeam"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:background="@drawable/bg_white_rounded_btn"
-                        android:paddingHorizontal="14dp"
-                        android:paddingVertical="9dp"
-                        android:text="Panggil Tim"
-                        android:textColor="#0B3C8C"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:clickable="true"
-                        android:focusable="true" />
-                </RelativeLayout>
-            </androidx.cardview.widget.CardView>
-
         </LinearLayout>
     </ScrollView>
 
-    <!-- Floating Bottom Navigation (Selaras dengan Admin) -->
     <include
         android:id="@+id/bottomNavContainer"
         layout="@layout/layout_pemerintah_bottom_nav"

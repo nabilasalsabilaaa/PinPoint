@@ -12,7 +12,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- 1. Header Navigation Bar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -41,7 +40,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 2. Field Nama Kategori Fasum -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -73,7 +71,6 @@
             android:textSize="11sp"
             android:layout_marginBottom="20dp" />
 
-        <!-- 3. Field Kode Referensi Sistem (Auto-generated) -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -100,7 +97,6 @@
             android:importantForAutofill="no"
             android:layout_marginBottom="20dp" />
 
-        <!-- 4. Pilih Ikon Visual Radar -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -132,7 +128,6 @@
             android:rowCount="2"
             android:layout_marginBottom="20dp">
 
-            <!-- Card Ikon Jalan -->
             <LinearLayout
                 android:id="@+id/llIconJalan"
                 android:layout_width="0dp"
@@ -160,7 +155,6 @@
                     android:layout_marginTop="4dp" />
             </LinearLayout>
 
-            <!-- Card Ikon Lampu -->
             <LinearLayout
                 android:id="@+id/llIconLampu"
                 android:layout_width="0dp"
@@ -187,7 +181,6 @@
                     android:layout_marginTop="4dp" />
             </LinearLayout>
 
-            <!-- Card Ikon Air -->
             <LinearLayout
                 android:id="@+id/llIconAir"
                 android:layout_width="0dp"
@@ -214,7 +207,6 @@
                     android:layout_marginTop="4dp" />
             </LinearLayout>
 
-            <!-- Card Ikon Taman -->
             <LinearLayout
                 android:id="@+id/llIconTaman"
                 android:layout_width="0dp"
@@ -241,7 +233,6 @@
                     android:layout_marginTop="4dp" />
             </LinearLayout>
 
-            <!-- Card Ikon Sampah -->
             <LinearLayout
                 android:id="@+id/llIconSampah"
                 android:layout_width="0dp"
@@ -268,7 +259,6 @@
                     android:layout_marginTop="4dp" />
             </LinearLayout>
 
-            <!-- Card Ikon Trotoar -->
             <LinearLayout
                 android:id="@+id/llIconTrotoar"
                 android:layout_width="0dp"
@@ -295,7 +285,6 @@
                     android:layout_marginTop="4dp" />
             </LinearLayout>
 
-            <!-- Card Ikon Jembatan -->
             <LinearLayout
                 android:id="@+id/llIconJembatan"
                 android:layout_width="0dp"
@@ -322,7 +311,6 @@
                     android:layout_marginTop="4dp" />
             </LinearLayout>
 
-            <!-- Card Ikon Halte -->
             <LinearLayout
                 android:id="@+id/llIconHalte"
                 android:layout_width="0dp"
@@ -350,7 +338,6 @@
             </LinearLayout>
         </GridLayout>
 
-        <!-- 5. Field Deskripsi & Panduan Verifikasi -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -394,7 +381,6 @@
             android:textSize="11sp"
             android:layout_marginBottom="20dp" />
 
-        <!-- 6. Card Info Sinkronisasi -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -439,7 +425,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- 7. Action Buttons -->
         <Button
             android:id="@+id/btnSaveCategory"
             android:layout_width="match_parent"

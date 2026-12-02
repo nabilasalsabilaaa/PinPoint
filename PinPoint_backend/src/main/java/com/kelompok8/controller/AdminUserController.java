@@ -12,15 +12,13 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/admin")
-@CrossOrigin(origins = "*", allowedHeaders = "*") 
-public class AdminUserController {
+@CrossOrigin(origins = "*", allowedHeaders = "*")public class AdminUserController {
 
     @Autowired
     private AdminUserService adminUserService;
 
     @GetMapping("/users")
     public ResponseEntity<List<User>> getAllUsers() {
-        // Melihat daftar seluruh pengguna terdaftar di sistem
         List<User> users = adminUserService.getAllUsers();
         return ResponseEntity.ok(users);
     }
@@ -37,7 +35,6 @@ public class AdminUserController {
 
     @GetMapping("/users/{id}")
     public ResponseEntity<?> getUserDetail(@PathVariable Long id) {
-        // Melihat profil detail pengguna tertentu
         return adminUserService.getUserById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -45,10 +42,8 @@ public class AdminUserController {
 
     @PutMapping("/users/{id}/status")
     public ResponseEntity<?> updateUserStatus(
-            @PathVariable Long id, 
-            @RequestBody Map<String, Object> requestBody) {
+            @PathVariable Long id,            @RequestBody Map<String, Object> requestBody) {
         try {
-            // Memblokir atau mengaktifkan akun pengguna (verifikasi akun)
             Object activeObj = requestBody.get("active");
             boolean active = activeObj instanceof Boolean ? (Boolean) activeObj : true;
             String statusAkun = (String) requestBody.getOrDefault("statusAkun", active ? "ACTIVE" : "BLOCKED");

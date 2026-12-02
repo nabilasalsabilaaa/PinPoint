@@ -5,7 +5,6 @@
     android:layout_height="match_parent"
     android:background="#F6F8FC">
 
-    <!-- Bottom Nav -->
     <include
         android:id="@+id/bottomNavContainer"
         layout="@layout/layout_admin_bottom_nav"
@@ -13,7 +12,6 @@
         android:layout_height="96dp"
         android:layout_alignParentBottom="true" />
 
-    <!-- Header Section -->
     <LinearLayout
         android:id="@+id/headerContainer"
         android:layout_width="match_parent"
@@ -97,7 +95,6 @@
         </HorizontalScrollView>
     </LinearLayout>
 
-    <!-- Empty State -->
     <include
         android:id="@+id/layoutEmptyState"
         layout="@layout/item_empty_state"
@@ -106,7 +103,6 @@
         android:layout_centerInParent="true"
         android:visibility="gone" />
 
-    <!-- Scrollable List -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvVerifReports"
         android:layout_width="match_parent"

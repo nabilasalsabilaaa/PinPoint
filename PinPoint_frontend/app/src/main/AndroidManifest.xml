@@ -21,12 +21,10 @@
         android:usesCleartextTraffic="true"
         android:name=".PinPointApp">
 
-        <!-- Google Maps API Key Meta-Data -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="@string/google_maps_key" />
 
-        <!-- Pintu Masuk Utama -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -61,7 +59,6 @@
             android:windowSoftInputMode="adjustResize|stateHidden"
             android:exported="false" />
 
-        <!-- Halaman Modul Warga / User -->
         <activity
             android:name=".user.DashboardActivity"
             android:windowSoftInputMode="adjustPan"
@@ -72,7 +69,6 @@
             android:windowSoftInputMode="adjustResize"
             android:exported="false" />
 
-        <!-- Halaman Interaktif Pemilihan Titik Lokasi Peta (Maps Picker) -->
         <activity
             android:name=".user.PilihLokasiActivity"
             android:exported="false" />
@@ -95,33 +91,27 @@
             android:name=".user.ProfilActivity"
             android:exported="false" />
 
-        <!-- Halaman Dashboard Pemerintah / Petugas -->
         <activity
             android:name=".pemerintah.PemerintahDashboardActivity"
             android:exported="false" />
 
-        <!-- Halaman Riwayat Pemerintah / Petugas -->
         <activity
             android:name=".pemerintah.PemerintahHistoryActivity"
             android:exported="false" />
 
-        <!-- Halaman Peta Pemerintah / Petugas -->
         <activity
             android:name=".pemerintah.PemerintahMapActivity"
             android:exported="false" />
 
-        <!-- Halaman Profil Pemerintah / Petugas -->
         <activity
             android:name=".pemerintah.PemerintahProfileActivity"
             android:exported="false" />
 
-        <!-- Halaman Detail Tugas / Laporan Pemerintah -->
         <activity
             android:name=".pemerintah.PemerintahDetailTaskActivity"
             android:windowSoftInputMode="adjustResize"
             android:exported="false" />
 
-        <!-- Halaman Admin -->
         <activity
             android:name=".admin.AdminDashboardActivity"
             android:exported="false" />
@@ -162,7 +152,6 @@
             android:name=".admin.AdminProfilActivity"
             android:exported="false" />
 
-        <!-- Halaman Sub-Profil -->
         <activity
             android:name=".admin.BiodataActivity"
             android:exported="false" />

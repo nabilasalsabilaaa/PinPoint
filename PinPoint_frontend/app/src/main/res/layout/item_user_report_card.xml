@@ -14,7 +14,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Baris Kategori, Status Tag, & Tanggal -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -78,14 +77,12 @@
             </LinearLayout>
         </RelativeLayout>
 
-        <!-- Foto Thumbnail & Informasi -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:layout_marginBottom="14dp">
 
-            <!-- Thumbnail Foto Laporan (Ketuk untuk pop up slide foto) -->
             <RelativeLayout
                 android:id="@+id/layoutCardPhoto"
                 android:layout_width="92dp"
@@ -102,7 +99,6 @@
                     android:background="#E2E8F0"
                     android:src="@drawable/sampul" />
 
-                <!-- Badge Jumlah Foto -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -174,7 +170,6 @@
                         android:ellipsize="end" />
                 </LinearLayout>
 
-                <!-- Social Proof (Dukungan & Pelapor) -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -201,13 +196,11 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Tombol Aksi Bawah Card (Tanpa Emoji & Tanpa Panah) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <!-- Tombol Dukung dengan Icon Template Thumb -->
             <LinearLayout
                 android:id="@+id/btnCardSupport"
                 android:layout_width="0dp"
@@ -239,7 +232,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Tombol Lihat Detail Laporan Tanpa Panah -->
             <LinearLayout
                 android:id="@+id/btnCardViewDetail"
                 android:layout_width="0dp"

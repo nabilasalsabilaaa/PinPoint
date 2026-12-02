@@ -103,7 +103,6 @@ public class GovernmentReportService {
 
         User pemerintah = resolveUserOrFallback(emailPemerintah, 3L);
 
-        // ID Status 4 = Diproses / Dikerjakan
         laporan.setIdStatus(4L);
         laporan.setTanggalUpdate(LocalDateTime.now());
         Laporan updated = laporanRepository.save(laporan);
@@ -188,7 +187,6 @@ public class GovernmentReportService {
 
         saveEvidenceData(idLaporan, pemerintah, keterangan, photoItems);
 
-        // ID Status 5 = Selesai Resmi
         laporan.setIdStatus(5L);
         laporan.setTanggalUpdate(LocalDateTime.now());
         Laporan updated = laporanRepository.save(laporan);
@@ -297,7 +295,6 @@ public class GovernmentReportService {
             if (raw.contains(",")) {
                 base64Data = raw.substring(raw.indexOf(',') + 1);
             }
-            // Cek apakah string merupakan Base64 image
             if (base64Data.length() > 120 && !raw.startsWith("file:") && !raw.startsWith("content:")) {
                 byte[] bytes = Base64.getMimeDecoder().decode(base64Data);
                 File uploadDir = new File("uploads");

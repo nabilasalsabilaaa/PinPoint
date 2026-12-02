@@ -32,7 +32,7 @@ class VerifikasiLaporanActivity : AppCompatActivity() {
     private lateinit var reportAdapter: ReportAdapter
     private var allReports = listOf<ReportDto>()
 
-    private var currentFilterMode = "ALL" // "ALL", "PENDING", or "CATEGORY"
+    private var currentFilterMode = "ALL"
     private var selectedCategoryId: Long? = null
     private var selectedCategoryName: String? = null
 

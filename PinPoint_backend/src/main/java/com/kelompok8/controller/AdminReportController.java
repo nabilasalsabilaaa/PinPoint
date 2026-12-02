@@ -39,7 +39,6 @@ public class AdminReportController {
 
     @GetMapping("/reports")
     public ResponseEntity<List<Laporan>> getAllReportsForAdmin() {
-        // Mengelola dan memverifikasi data laporan (Melihat semua laporan masuk)
         List<Laporan> reports = adminReportService.getAllReports();
         return ResponseEntity.ok(reports);
     }
@@ -66,9 +65,7 @@ public class AdminReportController {
 
     @RequestMapping(value = "/reports/{id}/reject", method = {RequestMethod.PUT, RequestMethod.POST})
     public ResponseEntity<?> rejectReport(
-            @PathVariable Long id, 
-            @RequestBody Map<String, Object> requestBody, 
-            Authentication authentication) {
+            @PathVariable Long id,            @RequestBody Map<String, Object> requestBody,            Authentication authentication) {
         try {
             String adminEmail = authentication != null ? authentication.getName() : null;
             Object reasonsObj = requestBody.get("reasonCategory");
@@ -80,9 +77,18 @@ public class AdminReportController {
             }
             Object catatanObj = requestBody.getOrDefault("rejectionNote", requestBody.get("catatan"));
             String catatan = reasonsStr + (catatanObj != null ? "Catatan: " + catatanObj.toString() : "Tidak memenuhi syarat.");
-            
             Laporan laporan = adminReportService.rejectReport(id, adminEmail, catatan);
             return ResponseEntity.ok(laporan);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Error: " + e.getMessage());
+        }
+    }
+
+    @DeleteMapping("/reports/{id}")
+    public ResponseEntity<?> deleteReport(@PathVariable Long id) {
+        try {
+            adminReportService.deleteReport(id);
+            return ResponseEntity.ok(Map.of("message", "Laporan berhasil dihapus"));
         } catch (Exception e) {
             return ResponseEntity.badRequest().body("Error: " + e.getMessage());
         }

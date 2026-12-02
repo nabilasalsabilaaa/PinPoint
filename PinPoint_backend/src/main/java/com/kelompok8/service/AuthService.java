@@ -62,9 +62,6 @@ public class AuthService {
         return String.valueOf(code);
     }
 
-    /**
-     * Tahap 1 Registrasi: Validasi data & keaktifan email, lalu kirim kode OTP 6 digit (berlaku 15 menit).
-     */
     public String requestRegisterOtp(User userRequest) {
         if (userRequest.getNama() == null || userRequest.getNama().isBlank()) {
             return "Error: Nama lengkap wajib diisi!";
@@ -115,9 +112,6 @@ public class AuthService {
         return "Kode OTP 6 digit telah dikirim ke " + cleanEmail;
     }
 
-    /**
-     * Tahap 2 Registrasi: Verifikasi OTP 6 digit. Jika cocok & belum lewat 15 menit, akun disimpan ke DB.
-     */
     public String verifyRegisterOtpAndCreateAccount(String email, String otp) {
         if (email == null || email.isBlank() || otp == null || otp.isBlank()) {
             return "Error: Email dan kode OTP wajib diisi!";
@@ -155,7 +149,7 @@ public class AuthService {
 
         userToSave.setId(null);
         if (userToSave.getIdRole() == null) {
-            userToSave.setIdRole(2L); // Role 2 = USER
+            userToSave.setIdRole(2L);
         }
         userToSave.setStatusAkun("ACTIVE");
         userToSave.setTanggalDaftar(LocalDateTime.now());
@@ -166,9 +160,6 @@ public class AuthService {
         return "Registrasi berhasil! Akun Anda telah dibuat.";
     }
 
-    /**
-     * Endpoint langsung register (fallback kompatibilitas).
-     */
     public String register(User userRequest) {
         if (userRequest.getEmail() == null || userRequest.getEmail().isBlank()) {
             return "Error: Email wajib diisi!";
@@ -245,7 +236,6 @@ public class AuthService {
                 if (user.getIdRole() == null) {
                     user.setIdRole(2L);
                 }
-                // Selaraskan format nomor telepon lama (misal 62... / +62...) menjadi awalan 0 secara otomatis jika aman
                 if (user.getNoTelepon() != null && !user.getNoTelepon().isBlank()) {
                     String normalizedPhone = PhoneNumberUtils.normalizeToLocalZero(user.getNoTelepon());
                     if (!normalizedPhone.equals(user.getNoTelepon())
@@ -262,10 +252,6 @@ public class AuthService {
         return null;
     }
 
-    /**
-     * Tahap 1 Reset Kata Sandi: Cek akun terdaftar & keaktifan emailnya, lalu kirim OTP 6 digit (15 menit).
-     * Mengembalikan email tujuan jika berhasil, atau pesan diawali "Error:" jika gagal.
-     */
     public String checkAccountAndSendOtp(String identifier, String type) {
         if (identifier == null || identifier.isBlank()) {
             return "Error: Harap masukkan email atau nomor telepon Anda!";
@@ -309,9 +295,6 @@ public class AuthService {
         return targetEmail;
     }
 
-    /**
-     * Tahap 2 Reset Kata Sandi: Verifikasi kecocokan kode OTP 6 digit & masa berlaku 15 menit.
-     */
     public String verifyResetOtp(String email, String otp) {
         if (email == null || email.isBlank() || otp == null || otp.isBlank()) {
             return "Error: Email dan kode OTP wajib diisi!";
@@ -335,9 +318,6 @@ public class AuthService {
         return "Kode OTP berhasil diverifikasi.";
     }
 
-    /**
-     * Tahap 3 Reset Kata Sandi: Simpan kata sandi baru setelah OTP terverifikasi.
-     */
     public String resetPassword(ForgotPasswordRequest request) {
         if (request.getEmail() == null || request.getEmail().isBlank()) {
             return "Error: Email tidak ditemukan!";

@@ -90,7 +90,6 @@ class FormPelaporanActivity : AppCompatActivity() {
     private var lastGeocodeLat = 0.0
     private var lastGeocodeLng = 0.0
 
-    // Pilih lebih dari 1 foto dari galeri (Otomatis koreksi rotasi EXIF agar foto tidak miring)
     private val pickMultipleImagesLauncher =
         registerForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris: List<Uri> ->
             if (uris.isNotEmpty()) {
@@ -114,7 +113,6 @@ class FormPelaporanActivity : AppCompatActivity() {
             }
         }
 
-    // Ambil foto dari kamera (bisa berkali-kali untuk menambah foto)
     private val takePhotoLauncher =
         registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
             if (bitmap != null) {
@@ -133,7 +131,6 @@ class FormPelaporanActivity : AppCompatActivity() {
             }
         }
 
-    // Permintaan izin kamera runtime (agar tombol Tambah Kamera berfungsi di Android 6+)
     private val cameraPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (granted) {
@@ -238,7 +235,6 @@ class FormPelaporanActivity : AppCompatActivity() {
             pickMultipleImagesLauncher.launch("image/*")
         }
 
-        // Klik preview foto untuk melihat slide demi slide di popup
         layoutSelectedPhotosContainer.setOnClickListener {
             if (selectedPhotoPreviewUris.isNotEmpty()) {
                 PhotoSliderDialog.show(
@@ -282,10 +278,8 @@ class FormPelaporanActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnAdjustPinManual).setOnClickListener { openMapPicker() }
         findViewById<View>(R.id.cardMapPreview)?.setOnClickListener { openMapPicker() }
 
-        // Sinkronisasi Kategori dari Database (yang diatur di Admin)
         fetchDatabaseCategories()
 
-        // Pilihan tingkat bahaya / urgensi
         setupUrgencySelection()
 
         tvCharCounter = findViewById(R.id.tvCharCounter)
@@ -392,13 +386,7 @@ class FormPelaporanActivity : AppCompatActivity() {
 
     private fun clearLocalDraft() {
         draftPrefs.edit().clear().apply()
-    }
-
-    // =========================================================
-    // MULTI-PHOTO HELPER & POPUP SLIDER
-    // =========================================================
-
-    private fun updateSelectedPhotosUI() {
+    }    private fun updateSelectedPhotosUI() {
         if (selectedPhotoPreviewUris.isEmpty()) {
             layoutSelectedPhotosContainer.visibility = View.GONE
             return
@@ -494,13 +482,7 @@ class FormPelaporanActivity : AppCompatActivity() {
         } catch (e: Exception) {
             null
         }
-    }
-
-    // =========================================================
-    // DYNAMIC CATEGORIES SYNCED WITH ADMIN & DATABASE
-    // =========================================================
-
-    private fun fetchDatabaseCategories() {
+    }    private fun fetchDatabaseCategories() {
         val defaultCategories = listOf(
             KategoriResponse(1L, "Jalan Rusak", "Lubang / Aspal Amblas", "jalan", true),
             KategoriResponse(2L, "Drainase & Banjir", "Tersumbat / Meluap", "drainage", true),
@@ -528,7 +510,6 @@ class FormPelaporanActivity : AppCompatActivity() {
         llDynamicCategoryGrid.removeAllViews()
         if (categories.isEmpty()) return
 
-        // Pilih kategori pertama sebagai default jika belum ada yang cocok
         val existingMatch = categories.firstOrNull { it.id == selectedCategoryId } ?: categories.first()
         selectedCategoryId = existingMatch.id ?: 1L
         selectedCategoryName = existingMatch.namaKategori ?: "Fasilitas Umum"
@@ -611,7 +592,6 @@ class FormPelaporanActivity : AppCompatActivity() {
             card.addView(tvSub)
             currentRow?.addView(card)
 
-            // Jika jumlah ganjil dan item terakhir, tambahkan spacer agar lebarnya 1 kolom rapi
             if (index == categories.lastIndex && index % 2 == 0) {
                 val spacer = View(this).apply {
                     layoutParams = LinearLayout.LayoutParams(0, 1, 1f)
@@ -662,13 +642,7 @@ class FormPelaporanActivity : AppCompatActivity() {
             key.contains("trotoar") || key.contains("walk") -> R.drawable.walk
             else -> R.drawable.category
         }
-    }
-
-    // =========================================================
-    // GOOGLE MAPS & GPS
-    // =========================================================
-
-    private fun setupGoogleFormMap(savedInstanceState: Bundle?) {
+    }    private fun setupGoogleFormMap(savedInstanceState: Bundle?) {
         googleFormMapView = findViewById(R.id.googleFormMapView)
         googleFormMapView.onCreate(savedInstanceState)
         googleFormMapView.getMapAsync { map ->
@@ -849,13 +823,7 @@ class FormPelaporanActivity : AppCompatActivity() {
         if (!subAdminArea.isNullOrBlank() && !parts.contains(subAdminArea)) parts.add(subAdminArea)
 
         return if (parts.isNotEmpty()) parts.joinToString(", ") else address.getAddressLine(0) ?: "Makassar, Sulawesi Selatan"
-    }
-
-    // =========================================================
-    // KIRIM LAPORAN KE DATABASE
-    // =========================================================
-
-    private fun setupSubmitButton() {
+    }    private fun setupSubmitButton() {
         val btnSubmit = findViewById<Button>(R.id.btnSubmitReport)
 
         btnSubmit.setOnClickListener {

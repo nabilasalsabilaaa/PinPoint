@@ -40,7 +40,6 @@ class Login : AppCompatActivity() {
         val rememberPrefs = getSharedPreferences("RememberMePrefs", MODE_PRIVATE)
         val permanentPrefs = getSharedPreferences("PermanentUserPrefs", MODE_PRIVATE)
 
-        // Prioritaskan RememberMePrefs yang tidak akan pernah terhapus saat logout
         val isRemembered = rememberPrefs.getBoolean("KEY_REMEMBER_ME", false) ||
                 sharedPreferences.getBoolean("KEY_REMEMBER_ME", false)
 
@@ -100,7 +99,6 @@ class Login : AppCompatActivity() {
                                 ?: permanentPrefs.getString("PROFILE_IMAGE_LAST", null)
                             val resolvedPhoto = permanentPhoto ?: loginData.photoUrl
 
-                            // Simpan kredensial Ingat Saya secara permanen
                             if (cbRememberMe.isChecked) {
                                 rememberPrefs.edit()
                                     .putBoolean("KEY_REMEMBER_ME", true)
@@ -137,10 +135,6 @@ class Login : AppCompatActivity() {
 
                             Toast.makeText(this@Login, "Selamat datang, $displayName!", Toast.LENGTH_SHORT).show()
 
-                            // Pembatasan & Routing Role:
-                            // Role 1 (ADMIN) -> AdminDashboardActivity
-                            // Role 3 (PEMERINTAH) -> PemerintahDashboardActivity
-                            // Role 2 (USER) -> DashboardActivity
                             val isAdmin = resolvedIdRole == 1L || resolvedRoleStr == "ADMIN" || resolvedRoleStr == "ROLE_ADMIN"
                             val isPemerintah = resolvedIdRole == 3L ||
                                     resolvedRoleStr.contains("PEMERINTAH") ||

@@ -51,15 +51,12 @@ class AccountAdapter(
         val account = accountList[position]
         val context = holder.itemView.context
 
-        // Hilangkan ikon titik tiga pada card akun
         holder.btnAccountMoreOption.visibility = View.GONE
 
-        // Nama & Huruf Inisial Default
         val displayName = account.resolvedFullName()
         holder.tvAccountName.text = displayName
         holder.tvAvatarLetter.text = if (displayName.isNotBlank()) displayName.take(1).uppercase() else "?"
 
-        // Sinkronisasi Foto Profil pada Card Akun
         val emailKey = (account.email ?: "").trim().lowercase()
         val resolvedPhoto = resolveAccountPhoto(context, emailKey, account.photoUrl)
         if (!resolvedPhoto.isNullOrBlank()) {
@@ -77,7 +74,6 @@ class AccountAdapter(
             holder.tvAvatarLetter.visibility = View.VISIBLE
         }
 
-        // Role Badge (1 = Admin, 2 = User, 3 = Pemerintah)
         val resolvedRole = account.resolvedRole()
         holder.tvAccountRoleBadge.text = when (resolvedRole) {
             "ADMIN" -> "Admin (Super Admin)"
@@ -85,11 +81,9 @@ class AccountAdapter(
             else -> "Warga / User"
         }
 
-        // Kontak
         holder.tvAccountEmail.text = account.email?.takeIf { it.isNotBlank() } ?: "-"
         holder.tvAccountPhone.text = account.resolvedPhone()
 
-        // Logika Status, Tandai Spam & Hapus Akun
         val isSuspended = account.isSuspended == true ||
                 account.statusAkun.equals("SUSPENDED", ignoreCase = true) ||
                 account.statusAkun.equals("BLOCKED", ignoreCase = true)
@@ -129,7 +123,6 @@ class AccountAdapter(
         holder.tvJoinDate.text = "Bergabung: " + (account.createdAt ?: "-")
         holder.tvReportCountBadge.text = "${account.reportCount ?: 0} Laporan Terkirim"
 
-        // Listeners
         holder.btnActionLeft.setOnClickListener { onActionLeftClick(account) }
         holder.btnActionRight.setOnClickListener { onActionRightClick(account) }
     }

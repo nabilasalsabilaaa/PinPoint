@@ -7,7 +7,6 @@
     android:layout_height="match_parent"
     android:background="#F8F9FF">
 
-    <!-- Header Fixed (Selaras dengan Admin Detail Verifikasi) -->
     <LinearLayout
         android:id="@+id/toolbarDetail"
         android:layout_width="match_parent"
@@ -40,7 +39,6 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Scrollable Body Content -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -54,7 +52,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Card 1: Utama Laporan (Selaras dengan Admin) -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -111,7 +108,6 @@
                             android:textStyle="bold" />
                     </RelativeLayout>
 
-                    <!-- Kategori & Urgensi -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -155,7 +151,6 @@
                         android:textStyle="bold"
                         android:layout_marginBottom="12dp" />
 
-                    <!-- Foto Bukti Laporan dengan Popup Slider -->
                     <RelativeLayout
                         android:id="@+id/btnFullscreenPhoto"
                         android:layout_width="match_parent"
@@ -179,7 +174,6 @@
                                 android:background="#E2E8F0" />
                         </androidx.cardview.widget.CardView>
 
-                        <!-- Photo Count Badge -->
                         <TextView
                             android:id="@+id/tvDetailPhotoCountBadge"
                             android:layout_width="wrap_content"
@@ -195,7 +189,6 @@
                             android:textSize="10sp"
                             android:textStyle="bold" />
 
-                        <!-- Photo Metadata Overlay -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -232,7 +225,6 @@
                         </LinearLayout>
                     </RelativeLayout>
 
-                    <!-- Section Deskripsi Warga -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -268,7 +260,6 @@
                         android:lineSpacingExtra="4dp"
                         android:layout_marginBottom="14dp" />
 
-                    <!-- Dukungan Warga & Tombol Dukung (Tanpa Emoji) -->
                     <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
@@ -331,7 +322,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Card 2: Lokasi Kejadian Laporan (Tanpa Peta Validasi Titik GPS) -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardDetailMap"
                 android:layout_width="match_parent"
@@ -408,7 +398,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Card 3: Identitas Pelapor (Selaras dengan Admin) -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -501,7 +490,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Card 4: Bukti Perbaikan Pemerintah (Tampil saat laporan selesai / ada bukti pemerintah) -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardGovEvidenceDetail"
                 android:layout_width="match_parent"
@@ -613,7 +601,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Card 5: Timeline Tindak Lanjut (HANYA 3 TAHAP: Laporan Masuk, Verifikasi Admin, Diproses Pemerintah) -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -628,7 +615,6 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <!-- Header Timeline -->
                     <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -691,7 +677,6 @@
                             android:textStyle="bold" />
                     </RelativeLayout>
 
-                    <!-- TAHAP 1: Laporan Masuk -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -760,7 +745,6 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- TAHAP 2: Verifikasi Admin -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -829,7 +813,6 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- TAHAP 3: Diproses Pemerintah -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

@@ -12,7 +12,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- 1. Header Navigation -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -39,7 +38,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 2. Section: Tipe Akun & Wewenang -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -49,7 +47,6 @@
             android:textStyle="bold"
             android:layout_marginBottom="10dp" />
 
-        <!-- Pilihan 1: Akun Pemerintah (Role 3) -->
         <LinearLayout
             android:id="@+id/cardGovernmentAccount"
             android:layout_width="match_parent"
@@ -132,7 +129,6 @@
                 android:src="@drawable/ic_check_circle_blue" />
         </LinearLayout>
 
-        <!-- Pilihan 2: Admin / Super Admin (Role 1) -->
         <LinearLayout
             android:id="@+id/cardAdminAccount"
             android:layout_width="match_parent"
@@ -215,7 +211,6 @@
                 android:src="@drawable/ic_circle_outline" />
         </LinearLayout>
 
-        <!-- 3. Section: Identitas Pemilik Akun -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -239,7 +234,6 @@
                     android:textStyle="bold"
                     android:layout_marginBottom="14dp" />
 
-                <!-- Field 1: Nama Lengkap -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -276,7 +270,6 @@
                         android:textSize="13sp" />
                 </LinearLayout>
 
-                <!-- Field 2: Email -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -313,7 +306,6 @@
                         android:textSize="13sp" />
                 </LinearLayout>
 
-                <!-- Field 3: Nomor Telepon -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -352,7 +344,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- 4. Section: Hak Akses & Otoritas Sistem (Permanen & Tidak Dapat Diubah Manual) -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -405,7 +396,6 @@
                     </LinearLayout>
                 </RelativeLayout>
 
-                <!-- Permission Item 1 (Permanently Active for both) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -443,7 +433,6 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Permission Item 2 (Permanently Active for both) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -481,7 +470,6 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Permission Item 3 (Permanently Active for both) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -519,7 +507,6 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Permission Item 4 (Khusus Admin) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -575,7 +562,6 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Permission Item 5 (Khusus Admin) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -633,7 +619,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- 5. Section: Kredensial & Pengamanan Awal -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -720,7 +705,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- 6. Bottom Action Buttons -->
         <Button
             android:id="@+id/btnSubmitAccount"
             android:layout_width="match_parent"

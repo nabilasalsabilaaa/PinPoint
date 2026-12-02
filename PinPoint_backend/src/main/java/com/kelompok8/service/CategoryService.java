@@ -46,7 +46,6 @@ public class CategoryService {
     public Kategori updateCategory(Long id, Kategori updatedData) {
         Kategori kategori = categoryRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Kategori tidak ditemukan"));
-        
         if (updatedData.getNamaKategori() != null) {
             kategori.setNamaKategori(updatedData.getNamaKategori());
         }
@@ -59,7 +58,6 @@ public class CategoryService {
         if (updatedData.getAktif() != null) {
             kategori.setAktif(updatedData.getAktif());
         }
-        
         Kategori saved = categoryRepository.save(kategori);
         saved.setConnectedReportsCount((int) laporanRepository.countByIdKategori(saved.getId()));
         return saved;

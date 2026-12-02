@@ -74,7 +74,6 @@ class DetailLaporanActivity : AppCompatActivity() {
                 reporter = passedReporter,
                 phone = null
             )
-            // Jika dari halaman sebelumnya status laporan sudah Selesai (5L), tampilkan section Bukti Perbaikan
             if (passedStatus == 5L) {
                 findViewById<CardView>(R.id.cardGovEvidenceDetail).visibility = View.VISIBLE
             }
@@ -84,7 +83,6 @@ class DetailLaporanActivity : AppCompatActivity() {
             fetchReportDetail(reportId)
         }
 
-        // Buka slider popup foto laporan
         findViewById<View>(R.id.btnFullscreenPhoto).setOnClickListener {
             if (currentPhotoUrls.isNotEmpty()) {
                 PhotoSliderDialog.show(
@@ -102,7 +100,6 @@ class DetailLaporanActivity : AppCompatActivity() {
     }
 
     private fun fetchReportDetail(id: Long) {
-        // Ambil data laporan lengkap (termasuk evidencePhotoUrls & evidenceNotes dari AdminReportService)
         ApiClient.fetchWithFallback(
             callFactory = { api -> api.getEnrichedReportById(id) },
             onResponse = { _, response ->
@@ -213,7 +210,6 @@ class DetailLaporanActivity : AppCompatActivity() {
         saveSupportStateLocally(rid, isSupported, supportCount)
         updateSupportUI()
 
-        // Foto Bukti Laporan Warga
         currentPhotoUrls = report.resolvedPhotoUrls()
         val ivDetailPhoto = findViewById<ImageView>(R.id.ivDetailPhoto)
         val tvPhotoBadge = findViewById<TextView>(R.id.tvDetailPhotoCountBadge)
@@ -235,7 +231,6 @@ class DetailLaporanActivity : AppCompatActivity() {
             ivDetailPhoto.setImageResource(R.drawable.sampul)
         }
 
-        // Section Bukti Perbaikan Pemerintah (Tampil jika laporan sudah Selesai atau memiliki bukti perbaikan)
         currentEvidenceUrls = report.resolvedEvidencePhotoUrls()
         val cardGovEvidence = findViewById<CardView>(R.id.cardGovEvidenceDetail)
         val ivGovEvidencePhoto = findViewById<ImageView>(R.id.ivGovEvidencePhoto)

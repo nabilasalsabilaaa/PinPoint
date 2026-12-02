@@ -21,7 +21,6 @@
             android:paddingHorizontal="16dp"
             android:paddingTop="20dp">
 
-            <!-- 1. Header Judul & Subtitle -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -40,7 +39,6 @@
                 android:lineSpacingExtra="2dp"
                 android:layout_marginBottom="16dp" />
 
-            <!-- 2. Search Input Tiket (Icon Search Selaras & Tanpa Filter Icon) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
@@ -69,7 +67,6 @@
                     android:singleLine="true" />
             </LinearLayout>
 
-            <!-- 3. Filter Status Dropdown -->
             <LinearLayout
                 android:id="@+id/btnFilterStatus"
                 android:layout_width="match_parent"
@@ -113,7 +110,6 @@
                     app:tint="#64748B" />
             </LinearLayout>
 
-            <!-- View jika riwayat kosong -->
             <TextView
                 android:id="@+id/tvEmptyRiwayat"
                 android:layout_width="match_parent"
@@ -127,7 +123,6 @@
                 android:visibility="gone"
                 android:layout_marginBottom="16dp" />
 
-            <!-- RecyclerView Semua Laporan Buatan User Sendiri -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvUserHistory"
                 android:layout_width="match_parent"
@@ -135,7 +130,6 @@
                 android:nestedScrollingEnabled="false"
                 tools:listitem="@layout/item_user_report_card" />
 
-            <!-- Footer Trust Shield -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -181,7 +175,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Navigation Bar User -->
     <include
         android:id="@+id/bottomNavContainer"
         layout="@layout/layout_user_bottom_nav"

@@ -218,7 +218,6 @@ class AdminProfilActivity : AppCompatActivity() {
             .putString("KEY_PROFILE_IMAGE", localUri.toString())
             .apply()
 
-        // Simpan permanen di PermanentUserPrefs sehingga tetap ada di Profil & Card Akun walaupun user logout
         val permanentPrefs = getSharedPreferences("PermanentUserPrefs", MODE_PRIVATE)
         permanentPrefs.edit()
             .putString("PROFILE_IMAGE_$email", localUri.toString())
@@ -239,7 +238,6 @@ class AdminProfilActivity : AppCompatActivity() {
         tvAdminName.text = name
         tvAdminEmail.text = email
 
-        // Prioritaskan foto profil lokal/permanen agar tidak pernah hilang setelah logout
         val permanentPhoto = permanentPrefs.getString("PROFILE_IMAGE_$emailKey", null)
             ?: permanentPrefs.getString("PROFILE_IMAGE_LAST", null)
         val sessionPhoto = sharedPreferences.getString("KEY_PROFILE_IMAGE", null)
@@ -280,7 +278,6 @@ class AdminProfilActivity : AppCompatActivity() {
                 out.flush()
             }
 
-            // Simpan juga ke fallback file
             val fallbackFile = File(filesDir, "profile_picture_admin.jpg")
             FileOutputStream(fallbackFile).use { out ->
                 bitmap.compress(Bitmap.CompressFormat.JPEG, 92, out)

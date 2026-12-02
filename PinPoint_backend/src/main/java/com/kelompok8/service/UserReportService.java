@@ -36,19 +36,17 @@ public class UserReportService {
     @Autowired
     private AdminReportService adminReportService;
 
-    // Menyimpan jumlah dukungan per laporan
     private final Map<Long, Set<Long>> reportSupporters = new ConcurrentHashMap<>();
 
     public Laporan createReport(String userEmail, Laporan laporan, List<String> rawPhotos) {
         User user = resolveUser(userEmail);
 
         laporan.setIdUser(user.getId());
-        laporan.setIdStatus(1L); // ID 1 = Menunggu Verifikasi
+        laporan.setIdStatus(1L);
         laporan.setTanggalLaporan(LocalDateTime.now());
         laporan.setTanggalUpdate(LocalDateTime.now());
         Laporan saved = laporanRepository.save(laporan);
 
-        // Simpan foto-foto laporan (bisa lebih dari 1 foto)
         if (rawPhotos != null && !rawPhotos.isEmpty() && saved.getId() != null) {
             int index = 1;
             for (String raw : rawPhotos) {
@@ -68,7 +66,6 @@ public class UserReportService {
             }
         }
 
-        // Catat riwayat status awal: Laporan Masuk
         try {
             RiwayatStatus riwayat = new RiwayatStatus();
             riwayat.setIdLaporan(saved.getId());
@@ -78,7 +75,6 @@ public class UserReportService {
             riwayatStatusRepository.save(riwayat);
         } catch (Exception ignored) {}
 
-        // Buat notifikasi 1: Laporan Masuk
         try {
             Notifikasi notif = new Notifikasi();
             notif.setIdUser(user.getId());
@@ -149,7 +145,6 @@ public class UserReportService {
         syncNotificationsForUserReports(user);
 
         List<Notifikasi> list = new ArrayList<>(notifikasiRepository.findByIdUser(user.getId()));
-        // Filter hanya 3 kategori notifikasi utama: Laporan Masuk, Diverifikasi Admin, Selesai Diperbaiki Pemerintah (atau Ditolak)
         list.sort(Comparator.comparing(Notifikasi::getId, Comparator.nullsLast(Comparator.reverseOrder())));
         return list;
     }
@@ -163,7 +158,6 @@ public class UserReportService {
                 if (r.getId() == null) continue;
                 Long status = r.getIdStatus() != null ? r.getIdStatus() : 1L;
 
-                // 1. Pastikan notifikasi "Laporan Masuk" ada
                 boolean hasMasuk = existing.stream().anyMatch(n ->
                         Objects.equals(n.getIdLaporan(), r.getId()) &&
                                 (n.getJudul() != null && n.getJudul().toLowerCase().contains("masuk")));
@@ -180,7 +174,6 @@ public class UserReportService {
                     existing.add(n);
                 }
 
-                // 2. Jika sudah diverifikasi admin (status 2, 4, atau 5), pastikan notifikasi "Laporan Diverifikasi" ada
                 if (status == 2L || status == 4L || status == 5L) {
                     boolean hasVerif = existing.stream().anyMatch(n ->
                             Objects.equals(n.getIdLaporan(), r.getId()) &&
@@ -199,7 +192,6 @@ public class UserReportService {
                     }
                 }
 
-                // 3. Jika sudah selesai diperbaiki pemerintah (status 5), pastikan notifikasi "Laporan Selesai" ada
                 if (status == 5L) {
                     boolean hasSelesai = existing.stream().anyMatch(n ->
                             Objects.equals(n.getIdLaporan(), r.getId()) &&

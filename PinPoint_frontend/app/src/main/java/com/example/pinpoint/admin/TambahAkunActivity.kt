@@ -16,7 +16,6 @@ import com.example.pinpoint.network.UserAccountDto
 
 class TambahAkunActivity : AppCompatActivity() {
 
-    // Role sesuai database: 1 = ADMIN, 2 = USER, 3 = PEMERINTAH
     private var selectedRoleName: String = "PEMERINTAH"
     private var selectedRoleId: Long = 3L
     private var isPasswordVisible: Boolean = false
@@ -97,7 +96,6 @@ class TambahAkunActivity : AppCompatActivity() {
         selectedRoleName = if (isGov) "PEMERINTAH" else "ADMIN"
         selectedRoleId = if (isGov) 3L else 1L
 
-        // Update kartu pilihan peran
         if (isGov) {
             cardGovernmentAccount.setBackgroundResource(R.drawable.bg_card_selected_blue)
             cardAdminAccount.setBackgroundResource(R.drawable.bg_card_unselected)
@@ -120,7 +118,6 @@ class TambahAkunActivity : AppCompatActivity() {
             ivAdminIcon.setColorFilter(Color.WHITE)
         }
 
-        // Checklist hak akses terisi otomatis & permanen (tidak bisa diubah manual)
         ivPerm1.setImageResource(R.drawable.ic_check_circle)
         ivPerm2.setImageResource(R.drawable.ic_check_circle)
         ivPerm3.setImageResource(R.drawable.ic_check_circle)

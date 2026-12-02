@@ -20,7 +20,6 @@
             android:paddingHorizontal="16dp"
             android:paddingTop="24dp">
 
-            <!-- 1. Header Greeting -->
             <TextView
                 android:id="@+id/tvAdminGreeting"
                 android:layout_width="wrap_content"
@@ -31,7 +30,6 @@
                 android:textStyle="bold"
                 android:layout_marginBottom="16dp" />
 
-            <!-- 2. Banner Antrean -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -87,7 +85,6 @@
                 </RelativeLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- 3. Statistik Matriks -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -224,7 +221,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- 4. Peta Persebaran -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -311,7 +307,6 @@
                             android:layout_height="match_parent" />
                     </com.example.pinpoint.user.MapTouchWrapperLayout>
 
-                    <!-- Top Left Row: Lokasi Saat Ini + Filter Belum/Sudah Diperbaiki (Scroll Horizontal, Tidak Menutupi Quick Access) -->
                     <HorizontalScrollView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -357,7 +352,6 @@
                                     android:maxLines="1" />
                             </LinearLayout>
 
-                            <!-- Filter Status Perbaikan (Di Samping Nama Kota) -->
                             <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -410,7 +404,6 @@
                         </LinearLayout>
                     </HorizontalScrollView>
 
-                    <!-- Floating Quick Access Controls (Atas ke Bawah: Pusatkan Lokasi, Zoom Out, Zoom In, Perluas Peta) -->
                     <LinearLayout
                         android:id="@+id/layoutQuickAccessAdminMap"
                         android:layout_width="36dp"
@@ -492,7 +485,6 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- Floating Info Popup Saat Pin Diklik -->
                     <androidx.cardview.widget.CardView
                         android:id="@+id/cardAdminSelectedPinPopup"
                         android:layout_width="match_parent"
@@ -573,7 +565,6 @@
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
-                    <!-- Overlay Info Bar Peta (Bawah) dengan Tombol Perluas Peta -->
                     <LinearLayout
                         android:id="@+id/barExpandAdminMap"
                         android:layout_width="match_parent"
@@ -616,7 +607,6 @@
                 </RelativeLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Legenda Warna Pin (Di Bawah Peta, Kecil & Ringkas) -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -681,7 +671,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- 5. Laporan Masuk Terkini -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

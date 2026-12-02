@@ -12,7 +12,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- 1. Header Navigation Bar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -39,7 +38,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 2. Ringkasan Laporan -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -149,7 +147,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- 3. Warning Card -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -183,7 +180,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- 4. Pilih Alasan Utama (Multi-Select) -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -224,14 +220,12 @@
                 android:textStyle="bold" />
         </RelativeLayout>
 
-        <!-- Container for 5 Multi-Select Cards -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_marginBottom="20dp">
 
-            <!-- Reason 1 -->
             <LinearLayout
                 android:id="@+id/cardReason1"
                 android:layout_width="match_parent"
@@ -275,7 +269,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Reason 2 -->
             <LinearLayout
                 android:id="@+id/cardReason2"
                 android:layout_width="match_parent"
@@ -319,7 +312,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Reason 3 -->
             <LinearLayout
                 android:id="@+id/cardReason3"
                 android:layout_width="match_parent"
@@ -363,7 +355,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Reason 4 -->
             <LinearLayout
                 android:id="@+id/cardReason4"
                 android:layout_width="match_parent"
@@ -407,7 +398,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Reason 5 -->
             <LinearLayout
                 android:id="@+id/cardReason5"
                 android:layout_width="match_parent"
@@ -452,7 +442,6 @@
 
         </LinearLayout>
 
-        <!-- 5. Penjelasan Lengkap untuk Pelapor * -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -526,7 +515,6 @@
                 android:textSize="11sp" />
         </LinearLayout>
 
-        <!-- 6. Buttons -->
         <Button
             android:id="@+id/btnConfirmReject"
             android:layout_width="match_parent"

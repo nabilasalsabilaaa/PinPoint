@@ -28,7 +28,6 @@
                 android:textStyle="bold"
                 android:layout_marginBottom="16dp" />
 
-            <!-- 1. Kartu Header Profil Utama Minimalis -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -44,7 +43,6 @@
                     android:gravity="center"
                     android:padding="20dp">
 
-                    <!-- Avatar Foto dengan Tombol Edit -->
                     <RelativeLayout
                         android:layout_width="88dp"
                         android:layout_height="88dp"
@@ -80,7 +78,6 @@
                             app:tint="#FFFFFF" />
                     </RelativeLayout>
 
-                    <!-- Nama Lengkap Admin -->
                     <TextView
                         android:id="@+id/tvAdminName"
                         android:layout_width="wrap_content"
@@ -91,7 +88,6 @@
                         android:textStyle="bold"
                         android:layout_marginBottom="2dp" />
 
-                    <!-- Email Admin -->
                     <TextView
                         android:id="@+id/tvAdminEmail"
                         android:layout_width="wrap_content"
@@ -116,7 +112,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- 2. Kartu Kelompok Menu Minimalis (Tanpa Notifikasi) -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -130,7 +125,6 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Menu 1: Biodata Diri -->
                     <RelativeLayout
                         android:id="@+id/btnMenuBiodata"
                         android:layout_width="match_parent"
@@ -177,7 +171,6 @@
                         android:background="#F1F5F9"
                         android:layout_marginStart="66dp" />
 
-                    <!-- Menu 2: Keamanan Akun -->
                     <RelativeLayout
                         android:id="@+id/btnMenuSecurity"
                         android:layout_width="match_parent"
@@ -224,7 +217,6 @@
                         android:background="#F1F5F9"
                         android:layout_marginStart="66dp" />
 
-                    <!-- Menu 3: Bantuan & FAQ -->
                     <RelativeLayout
                         android:id="@+id/btnMenuHelp"
                         android:layout_width="match_parent"
@@ -271,7 +263,6 @@
                         android:background="#F1F5F9"
                         android:layout_marginStart="66dp" />
 
-                    <!-- Menu 4: Tentang -->
                     <RelativeLayout
                         android:id="@+id/btnMenuAbout"
                         android:layout_width="match_parent"
@@ -315,7 +306,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- 3. Tombol Logout -->
             <Button
                 android:id="@+id/btnLogout"
                 android:layout_width="match_parent"
@@ -331,7 +321,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Navigation -->
     <include
         android:id="@+id/bottomNavContainer"
         layout="@layout/layout_admin_bottom_nav"

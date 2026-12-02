@@ -12,7 +12,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -39,7 +38,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 1. Kartu Status Keamanan & Proteksi Sesi -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -104,7 +102,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- 2. Form Ubah Kata Sandi -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -136,7 +133,6 @@
                     android:textSize="12sp"
                     android:layout_marginBottom="16dp" />
 
-                <!-- Sandi Saat Ini -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -181,7 +177,6 @@
                         app:tint="#64748B" />
                 </LinearLayout>
 
-                <!-- Kata Sandi Baru -->
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -241,7 +236,6 @@
                         app:tint="#64748B" />
                 </LinearLayout>
 
-                <!-- Konfirmasi Kata Sandi Baru -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -296,7 +290,6 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Tips Keamanan -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

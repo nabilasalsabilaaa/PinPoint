@@ -30,7 +30,6 @@
             android:textSize="12sp"
             android:layout_marginBottom="14dp" />
 
-        <!-- Area Interactive Crop & Rotate -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="280dp"
@@ -44,7 +43,6 @@
                 android:layout_height="match_parent" />
         </androidx.cardview.widget.CardView>
 
-        <!-- Tombol Cepat Rotasi -90, +90 & Reset -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -89,7 +87,6 @@
                 android:backgroundTint="#F1F5F9" />
         </LinearLayout>
 
-        <!-- Slider Rotasi Halus -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -124,7 +121,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Slider Zoom -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -159,7 +155,6 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Tombol Batal & Simpan -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -53,7 +53,6 @@ class DashboardActivity : AppCompatActivity() {
     private var backPressedTime: Long = 0
     private var isMapExpanded = false
 
-    // Google Maps
     private lateinit var googleDashboardMapView: MapView
     private lateinit var cardDashboardMap: CardView
     private lateinit var cardSelectedPinPopup: CardView
@@ -68,10 +67,8 @@ class DashboardActivity : AppCompatActivity() {
     private val mapInfoWindowHandler = android.os.Handler(android.os.Looper.getMainLooper())
     private var hideInfoWindowRunnable: Runnable? = null
 
-    // GPS
     private lateinit var fusedLocationClient: FusedLocationProviderClient
 
-    // Filter & List Laporan
     private lateinit var etSearch: EditText
     private lateinit var llUserCategoryChips: LinearLayout
     private lateinit var rvUserDashboardReports: RecyclerView
@@ -83,7 +80,6 @@ class DashboardActivity : AppCompatActivity() {
     private var categoriesList = listOf<KategoriResponse>()
     private var selectedCategoryId: Long? = null
     private var selectedCategoryName: String? = null
-    // Filter peta global: "ALL", "UNRESOLVED" (Belum Diperbaiki), "RESOLVED" (Sudah Diperbaiki)
     private var mapRepairFilterMode: String = "ALL"
 
     private val locationPermissionLauncher = registerForActivityResult(
@@ -452,7 +448,6 @@ class DashboardActivity : AppCompatActivity() {
             matchesCat && matchesQuery
         }
 
-        // Urutkan berdasarkan kerusakan yang paling banyak didukung oleh user
         filteredReports = matched.sortedWith(
             compareByDescending<LaporanResponse> { getEffectiveSupportCount(it) }
                 .thenByDescending { it.id ?: 0L }
@@ -520,13 +515,7 @@ class DashboardActivity : AppCompatActivity() {
         }
 
         applyFiltersAndSort()
-    }
-
-    // =========================================================
-    // GOOGLE MAPS & LOKASI USER LOGIN
-    // =========================================================
-
-    private fun setupGoogleDashboardMap(savedInstanceState: Bundle?) {
+    }    private fun setupGoogleDashboardMap(savedInstanceState: Bundle?) {
         googleDashboardMapView = findViewById(R.id.googleDashboardMapView)
         googleDashboardMapView.onCreate(savedInstanceState)
 
@@ -615,7 +604,6 @@ class DashboardActivity : AppCompatActivity() {
         map.clear()
         val mapReports = getMapFilteredReports()
 
-        // Custom InfoWindow bulat dengan sudut membulat: hanya menampilkan nama jalan/lokasi (hilang otomatis 5 detik)
         map.setInfoWindowAdapter(object : GoogleMap.InfoWindowAdapter {
             override fun getInfoWindow(marker: Marker): View {
                 val density = resources.displayMetrics.density

@@ -1,4 +1,3 @@
-
 package com.example.pinpoint.user
 
 import android.Manifest
@@ -36,20 +35,16 @@ class PilihLokasiActivity : AppCompatActivity() {
         const val EXTRA_ADDRESS = "EXTRA_ADDRESS"
     }
 
-    // Google Maps
     private lateinit var googleMapView: MapView
     private var googleMap: GoogleMap? = null
 
-    // GPS
     private lateinit var fusedLocationClient: FusedLocationProviderClient
 
-    // Komponen tampilan
     private lateinit var tvSelectedCoordinates: TextView
     private lateinit var tvSelectedAddress: TextView
     private lateinit var btnConfirmLocation: Button
     private lateinit var btnGpsMyLocation: View
 
-    // Lokasi terpilih
     private var selectedLatitude: Double = -5.147665
     private var selectedLongitude: Double = 119.432732
     private var selectedAddress: String = "Mendeteksi posisi titik lokasi..."
@@ -92,7 +87,6 @@ class PilihLokasiActivity : AppCompatActivity() {
 
         initViews()
 
-        // Ambil koordinat awal dari Activity pemanggil sebelum peta dibuat
         val initialLat = intent.getDoubleExtra(EXTRA_LATITUDE, 0.0)
         val initialLng = intent.getDoubleExtra(EXTRA_LONGITUDE, 0.0)
         initialAddress = intent.getStringExtra(EXTRA_ADDRESS)
@@ -149,13 +143,7 @@ class PilihLokasiActivity : AppCompatActivity() {
             setResult(RESULT_OK, resultIntent)
             finish()
         }
-    }
-
-    // =========================================================
-    // GOOGLE MAPS
-    // =========================================================
-
-    private fun setupGoogleMap(savedInstanceState: Bundle?) {
+    }    private fun setupGoogleMap(savedInstanceState: Bundle?) {
         googleMapView.onCreate(savedInstanceState)
 
         googleMapView.getMapAsync { map ->
@@ -166,7 +154,6 @@ class PilihLokasiActivity : AppCompatActivity() {
             map.uiSettings.isCompassEnabled = true
             map.uiSettings.isMyLocationButtonEnabled = false
 
-            // Tentukan posisi awal peta
             val initialPosition = LatLng(
                 selectedLatitude,
                 selectedLongitude
@@ -179,8 +166,6 @@ class PilihLokasiActivity : AppCompatActivity() {
                 )
             )
 
-            // Ketika pengguna selesai menggeser peta,
-            // ambil koordinat titik tengah peta.
             map.setOnCameraIdleListener {
                 updateLocationFromMapCenter()
             }
@@ -211,7 +196,6 @@ class PilihLokasiActivity : AppCompatActivity() {
 
         updateCoordinateText()
 
-        // Hindari reverse geocoding berulang jika pergeseran sangat kecil
         val latDiff = Math.abs(selectedLatitude - lastGeocodeLat)
         val lngDiff = Math.abs(selectedLongitude - lastGeocodeLng)
 
@@ -244,13 +228,7 @@ class PilihLokasiActivity : AppCompatActivity() {
         } catch (e: SecurityException) {
             e.printStackTrace()
         }
-    }
-
-    // =========================================================
-    // IZIN LOKASI DAN GPS
-    // =========================================================
-
-    private fun hasLocationPermission(): Boolean {
+    }    private fun hasLocationPermission(): Boolean {
         val fine = ContextCompat.checkSelfPermission(
             this,
             Manifest.permission.ACCESS_FINE_LOCATION
@@ -339,15 +317,7 @@ class PilihLokasiActivity : AppCompatActivity() {
             googleMap?.moveCamera(cameraUpdate)
         }
 
-        // CameraIdleListener akan memperbarui koordinat
-        // dan menjalankan reverse geocoding.
-    }
-
-    // =========================================================
-    // REVERSE GEOCODING
-    // =========================================================
-
-    private fun performReverseGeocoding(lat: Double, lng: Double) {
+    }    private fun performReverseGeocoding(lat: Double, lng: Double) {
         tvSelectedAddress.text = "Mengambil nama jalan & alamat..."
 
         Thread {
@@ -368,7 +338,6 @@ class PilihLokasiActivity : AppCompatActivity() {
                         )
 
                         runOnUiThread {
-                            // Hindari hasil alamat lama menimpa titik terbaru
                             if (selectedLatitude == lat &&
                                 selectedLongitude == lng
                             ) {
@@ -485,13 +454,7 @@ class PilihLokasiActivity : AppCompatActivity() {
                     lng
                 )
         }
-    }
-
-    // =========================================================
-    // GOOGLE MAPVIEW LIFECYCLE
-    // =========================================================
-
-    override fun onResume() {
+    }    override fun onResume() {
         super.onResume()
 
         if (::googleMapView.isInitialized) {

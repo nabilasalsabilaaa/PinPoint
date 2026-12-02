@@ -1,0 +1,40 @@
+================================================================================
+                  PETUNJUK 04: API TESTING (PYTEST + REQUESTS)
+================================================================================
+
+PENJELASAN SINGKAT:
+Menguji seluruh endpoint REST API Spring Boot secara langsung (Autentikasi,
+normalisasi No. HP 0 vs 62, CRUD Kategori, siklus laporan User-Admin-Pemerintah,
+keamanan JWT/RBAC NFR-06/07, dan kecepatan respons NFR-01).
+Dilengkapi AUTO-CLEANUP (CLEANUP_TEST_REPORTS=true di file .env) sehingga
+dijalankan berkali-kali pun laporan [PYTEST] otomatis dibersihkan kembali.
+
+DAFTAR FILE KODE TESTING DI FOLDER INI:
+- conftest.py
+- test_01_auth.py
+- test_02_categories.py
+- test_03_report_lifecycle.py
+- test_04_security_rbac.py
+- test_05_performance.py
+
+PRASYARAT:
+- Server Spring Boot (PinPoint_backend) menyala di http://localhost:8081
+- File PinPoint_testing\.env sudah terisi password akun Admin, User, & Pemerintah.
+
+
+--------------------------------------------------------------------------------
+[BAGIAN A] KODE CMD UNTUK MENJALANKAN TESTING SAJA (TANPA REPORT)
+--------------------------------------------------------------------------------
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\04_api_testing_pytest
+   pytest -v
+
+
+--------------------------------------------------------------------------------
+[BAGIAN B] KODE CMD TERPISAH UNTUK MEMBUAT / DOWNLOAD FILE REPORT HTML
+--------------------------------------------------------------------------------
+   cd C:\Users\ASUS\Documents\PinPoint\PinPoint\PinPoint_testing\04_api_testing_pytest
+   pytest -v --html=reports\api_pytest_report.html --self-contained-html
+
+Lokasi file report:
+   04_api_testing_pytest\reports\api_pytest_report.html
+================================================================================

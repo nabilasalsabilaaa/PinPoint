@@ -12,7 +12,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- 2. Header Bar Atas (Floating) -->
     <LinearLayout
         android:id="@+id/headerPilihLokasi"
         android:layout_width="match_parent"
@@ -60,7 +59,6 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- 3. Pin Marker Tetap di Tengah Layar (Center Target Pin) -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -69,7 +67,6 @@
         android:orientation="vertical"
         android:elevation="8dp">
 
-        <!-- Callout Label Kecil -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -81,7 +78,6 @@
             android:textSize="10sp"
             android:layout_marginBottom="2dp" />
 
-        <!-- Ikon Pin Merah -->
         <ImageView
             android:id="@+id/ivCenterPin"
             android:layout_width="38dp"
@@ -89,7 +85,6 @@
             android:src="@drawable/location"
             app:tint="#DC2626" />
 
-        <!-- Titik Bayangan di Ujung Bawah Pin -->
         <View
             android:layout_width="6dp"
             android:layout_height="6dp"
@@ -98,7 +93,6 @@
             android:layout_marginTop="-2dp" />
     </LinearLayout>
 
-    <!-- 4. Tombol Floating GPS (Kembali ke Lokasi Saya) -->
     <FrameLayout
         android:id="@+id/btnGpsMyLocation"
         android:layout_width="50dp"
@@ -120,7 +114,6 @@
             app:tint="#0B3C8C" />
     </FrameLayout>
 
-    <!-- 5. Card Informasi Lokasi & Tombol Konfirmasi di Bawah -->
     <androidx.cardview.widget.CardView
         android:id="@+id/bottomCardLocation"
         android:layout_width="match_parent"
@@ -138,7 +131,6 @@
             android:paddingTop="12dp"
             android:paddingBottom="20dp">
 
-            <!-- Drag Handle Bar Kecil -->
             <View
                 android:layout_width="36dp"
                 android:layout_height="4dp"
@@ -146,7 +138,6 @@
                 android:background="@drawable/bg_drag_handle"
                 android:layout_marginBottom="12dp" />
 
-            <!-- Row Header Lokasi & Badge Koordinat -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -183,7 +174,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Alamat Jalan Hasil Geocoding -->
             <TextView
                 android:id="@+id/tvSelectedAddress"
                 android:layout_width="match_parent"
@@ -197,7 +187,6 @@
                 android:lineSpacingExtra="2dp"
                 android:layout_marginBottom="14dp" />
 
-            <!-- Tombol Konfirmasi: Gunakan Lokasi Ini -->
             <Button
                 android:id="@+id/btnConfirmLocation"
                 android:layout_width="match_parent"

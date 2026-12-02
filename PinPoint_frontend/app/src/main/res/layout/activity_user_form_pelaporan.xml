@@ -7,7 +7,6 @@
     android:layout_height="match_parent"
     android:background="#FFFFFF">
 
-    <!-- 1. Header Toolbar Atas -->
     <LinearLayout
         android:id="@+id/toolbarForm"
         android:layout_width="match_parent"
@@ -40,7 +39,6 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- 2. Scrollable Body Form -->
     <ScrollView
         android:id="@+id/scrollViewForm"
         android:layout_width="match_parent"
@@ -57,7 +55,6 @@
             android:paddingHorizontal="16dp"
             android:paddingTop="16dp">
 
-            <!-- ================= SECTION 1: UPLOAD FOTO (MULTI-PHOTO) ================= -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -180,7 +177,6 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Preview Multi-Foto Setelah Dipilih -->
                 <RelativeLayout
                     android:id="@+id/layoutSelectedPhotosContainer"
                     android:layout_width="match_parent"
@@ -233,7 +229,6 @@
                 </RelativeLayout>
             </LinearLayout>
 
-            <!-- ================= SECTION 2: TITIK LOKASI ================= -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -380,7 +375,6 @@
                     app:tint="@color/primary_blue" />
             </LinearLayout>
 
-            <!-- Tombol Sesuaikan Pin Manual (Tanpa Emoji) -->
             <Button
                 android:id="@+id/btnAdjustPinManual"
                 android:layout_width="match_parent"
@@ -393,7 +387,6 @@
                 android:textStyle="bold"
                 android:layout_marginBottom="24dp" />
 
-            <!-- ================= SECTION 3: PILIH KATEGORI DARI DATABASE ================= -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -431,7 +424,6 @@
                     android:textSize="11sp" />
             </RelativeLayout>
 
-            <!-- Container Kategori Dinamis dari Database -->
             <LinearLayout
                 android:id="@+id/llDynamicCategoryGrid"
                 android:layout_width="match_parent"
@@ -439,7 +431,6 @@
                 android:orientation="vertical"
                 android:layout_marginBottom="24dp" />
 
-            <!-- ================= SECTION 4: DETAIL & TINGKAT BAHAYA ================= -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -463,7 +454,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Judul Laporan -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -485,7 +475,6 @@
                 android:singleLine="true"
                 android:layout_marginBottom="14dp" />
 
-            <!-- Tingkat Bahaya / Urgensi Label -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -494,7 +483,6 @@
                 android:textSize="12sp"
                 android:layout_marginBottom="8dp" />
 
-            <!-- Segmented Control Tingkat Bahaya (Rendah / Sedang / Kritis / Darurat) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="44dp"
@@ -553,7 +541,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Label Deskripsi & Counter Karakter -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -593,7 +580,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- 3. Bottom Bar: Kirim Laporan Fasilitas (Tanpa Emoji) -->
     <LinearLayout
         android:id="@+id/bottomBarSubmit"
         android:layout_width="match_parent"

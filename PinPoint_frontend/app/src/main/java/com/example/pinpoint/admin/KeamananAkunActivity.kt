@@ -70,7 +70,6 @@ class KeamananAkunActivity : AppCompatActivity() {
                 val newPass = etNewPassword.text.toString()
                 val confirmPass = etConfirmNewPassword.text.toString()
 
-                // Indikator kekuatan sandi
                 when {
                     newPass.isEmpty() -> {
                         tvPassStrength.text = "Minimal 6 karakter"
@@ -90,7 +89,6 @@ class KeamananAkunActivity : AppCompatActivity() {
                     }
                 }
 
-                // Indikator kecocokan sandi dengan icon vector bulat bersih
                 if (confirmPass.isEmpty()) {
                     ivMatchNewPass.visibility = View.GONE
                 } else {

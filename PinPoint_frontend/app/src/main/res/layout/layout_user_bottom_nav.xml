@@ -9,7 +9,6 @@
     android:paddingStart="16dp"
     android:paddingEnd="16dp">
 
-    <!-- 1. Background Bar Putih Melengkung (Floating Navbar) -->
     <View
         android:layout_width="0dp"
         android:layout_height="68dp"
@@ -20,7 +19,6 @@
         app:layout_constraintRight_toRightOf="parent"
         android:layout_marginBottom="12dp" />
 
-    <!-- 2. Menu Beranda -->
     <LinearLayout
         android:id="@+id/navUserHome"
         android:layout_width="0dp"
@@ -54,7 +52,6 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- 3. Menu Riwayat -->
     <LinearLayout
         android:id="@+id/navUserHistory"
         android:layout_width="0dp"
@@ -88,7 +85,6 @@
             android:textSize="10sp" />
     </LinearLayout>
 
-    <!-- Garis Tengah Panduan -->
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guidelineCenter"
         android:layout_width="wrap_content"
@@ -96,7 +92,6 @@
         android:orientation="vertical"
         app:layout_constraintGuide_percent="0.5" />
 
-    <!-- 4. Menu Notifikasi -->
     <LinearLayout
         android:id="@+id/navUserNotification"
         android:layout_width="0dp"
@@ -125,7 +120,6 @@
                 android:src="@drawable/ic_bell"
                 app:tint="#94A3B8" />
 
-            <!-- Badge Notifikasi Merah di Pojok Kanan Atas Lonceng -->
             <TextView
                 android:id="@+id/tvNavBadgeCount"
                 android:layout_width="15dp"
@@ -150,7 +144,6 @@
             android:textSize="10sp" />
     </LinearLayout>
 
-    <!-- 5. Menu Profil -->
     <LinearLayout
         android:id="@+id/navUserProfile"
         android:layout_width="0dp"
@@ -183,7 +176,6 @@
             android:textSize="10sp" />
     </LinearLayout>
 
-    <!-- 6. Tombol Tengah Menonjol: (+) Lapor -->
     <LinearLayout
         android:id="@+id/navUserReportCenter"
         android:layout_width="wrap_content"

@@ -7,7 +7,6 @@
     android:layout_height="match_parent"
     android:background="#F8FAFC">
 
-    <!-- Scrollable Content Area -->
     <ScrollView
         android:id="@+id/scrollViewDashboard"
         android:layout_width="match_parent"
@@ -23,7 +22,6 @@
             android:paddingHorizontal="16dp"
             android:paddingTop="20dp">
 
-            <!-- 1. Header Salam & Nama Pengguna -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -48,7 +46,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- 2. Badge Portal Warga Aktif (Sinkron Titik Lokasi User yang Login) -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -96,7 +93,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- 3. Search Bar (Tanpa Icon Filter) & Tombol Notifikasi -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -104,7 +100,6 @@
                 android:gravity="center_vertical"
                 android:layout_marginBottom="16dp">
 
-                <!-- Input Pencarian -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="48dp"
@@ -134,7 +129,6 @@
                         android:singleLine="true" />
                 </LinearLayout>
 
-                <!-- Tombol Bel Notifikasi Atas (Dot Merah di Pojok Kanan Atas Ikon) -->
                 <FrameLayout
                     android:id="@+id/btnTopNotif"
                     android:layout_width="48dp"
@@ -168,7 +162,6 @@
                 </FrameLayout>
             </LinearLayout>
 
-            <!-- 4. Filter Kategori Dinamis dari Database -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -196,7 +189,6 @@
                 </LinearLayout>
             </HorizontalScrollView>
 
-            <!-- 5. Interactive Map Preview Card (Dengan Fitur Expand Peta & Anti-Intercept Scroll) -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardDashboardMap"
                 android:layout_width="match_parent"
@@ -221,7 +213,6 @@
                             android:layout_height="match_parent" />
                     </com.example.pinpoint.user.MapTouchWrapperLayout>
 
-                    <!-- Top Left Row: Lokasi Saat Ini + Filter Belum/Sudah Diperbaiki (Scroll Horizontal, Tidak Menutupi Quick Access) -->
                     <HorizontalScrollView
                         android:id="@+id/layoutTopMapPills"
                         android:layout_width="match_parent"
@@ -268,7 +259,6 @@
                                     android:maxLines="1" />
                             </LinearLayout>
 
-                            <!-- Filter Status Perbaikan (Di Samping Nama Kota) -->
                             <LinearLayout
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
@@ -321,7 +311,6 @@
                         </LinearLayout>
                     </HorizontalScrollView>
 
-                    <!-- Floating Quick Access Controls (Atas ke Bawah: Pusatkan Lokasi, Zoom Out, Zoom In, Perluas Peta) -->
                     <LinearLayout
                         android:id="@+id/layoutQuickAccessUserMap"
                         android:layout_width="36dp"
@@ -403,7 +392,6 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- Floating Info Popup Saat Pin Diklik (Menampilkan Nama Daerah & Tombol Kecil Lihat Detail) -->
                     <androidx.cardview.widget.CardView
                         android:id="@+id/cardSelectedPinPopup"
                         android:layout_width="match_parent"
@@ -484,7 +472,6 @@
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
-                    <!-- Overlay Info Bar Peta (Bawah) dengan Tombol Perluas Peta -->
                     <LinearLayout
                         android:id="@+id/barExpandDashboardMap"
                         android:layout_width="match_parent"
@@ -527,7 +514,6 @@
                 </RelativeLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Legenda Warna Pin (Di Bawah Peta, Kecil & Ringkas) -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -592,7 +578,6 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- 6. Banner Temukan Kerusakan di Sekitar? -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -650,7 +635,6 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- Tombol Mint: Buat Laporan Cepat dengan Icon Tambah yang Lebih Baik -->
                     <LinearLayout
                         android:id="@+id/btnQuickReport"
                         android:layout_width="match_parent"
@@ -679,7 +663,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- 7. Header Daftar Laporan Masuk (Urut Berdasarkan Dukungan Terbanyak) -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -719,7 +702,6 @@
                 android:visibility="gone"
                 android:layout_marginBottom="16dp" />
 
-            <!-- RecyclerView Seluruh Laporan Warga -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvUserDashboardReports"
                 android:layout_width="match_parent"
@@ -730,7 +712,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Floating Bottom Navigation Bar -->
     <include
         android:id="@+id/bottomNavContainer"
         layout="@layout/layout_user_bottom_nav"
