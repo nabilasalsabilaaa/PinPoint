@@ -237,6 +237,7 @@ class PemerintahProfileActivity : AppCompatActivity() {
         val permanentPrefs = getSharedPreferences("PermanentUserPrefs", MODE_PRIVATE)
         permanentPrefs.edit()
             .putString("PROFILE_IMAGE_$email", localUri.toString())
+            .remove("PROFILE_IMAGE_LAST")
             .apply()
 
         updateProfilePictureOnServer(photoUriWithTimestamp)
@@ -245,16 +246,20 @@ class PemerintahProfileActivity : AppCompatActivity() {
     private fun displayUserInfo() {
         val sharedPreferences = getSharedPreferences("UserSession", MODE_PRIVATE)
         val permanentPrefs = getSharedPreferences("PermanentUserPrefs", MODE_PRIVATE)
+        permanentPrefs.edit().remove("PROFILE_IMAGE_LAST").apply()
 
         val name = sharedPreferences.getString("KEY_NAME", "Petugas Pemerintah") ?: "Petugas Pemerintah"
         val email = sharedPreferences.getString("KEY_EMAIL", "pemerintah@pinpoint.id") ?: "pemerintah@pinpoint.id"
         val emailKey = email.trim().lowercase()
+        val safeEmail = emailKey.replace(Regex("[^a-zA-Z0-9._-]"), "_")
 
         tvProfileName.text = name
         tvProfileEmail.text = email
 
         val permanentPhoto = permanentPrefs.getString("PROFILE_IMAGE_$emailKey", null)
+            ?.takeIf { !it.contains("profile_picture_") || it.contains("profile_picture_$safeEmail.jpg") }
         val sessionPhoto = sharedPreferences.getString("KEY_PROFILE_IMAGE", null)
+            ?.takeIf { !it.contains("profile_picture_") || it.contains("profile_picture_$safeEmail.jpg") }
 
         val localFile = getProfileImageFile(emailKey)
         val resolvedPhotoPath = when {
@@ -273,6 +278,11 @@ class PemerintahProfileActivity : AppCompatActivity() {
                 .skipMemoryCache(true)
                 .error(R.drawable.user)
                 .into(ivProfileAvatar)
+        } else {
+            val defaultPad = (20 * resources.displayMetrics.density).toInt()
+            Glide.with(this).clear(ivProfileAvatar)
+            ivProfileAvatar.setPadding(defaultPad, defaultPad, defaultPad, defaultPad)
+            ivProfileAvatar.setImageResource(R.drawable.user)
         }
     }
 
@@ -351,6 +361,13 @@ class PemerintahProfileActivity : AppCompatActivity() {
         sharedPreferences.edit()
             .putBoolean("KEY_IS_LOGGED_IN", false)
             .remove("KEY_TOKEN")
+            .remove("KEY_USER_ID")
+            .remove("KEY_ID_ROLE")
+            .remove("KEY_NAME")
+            .remove("KEY_EMAIL")
+            .remove("KEY_ROLE")
+            .remove("KEY_PROFILE_IMAGE")
+            .remove("KEY_PHONE")
             .apply()
 
         val intent = Intent(this, Login::class.java)

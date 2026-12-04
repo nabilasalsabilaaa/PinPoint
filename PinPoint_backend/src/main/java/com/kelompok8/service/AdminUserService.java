@@ -124,7 +124,7 @@ public class AdminUserService {
         if (lookupEmail == null || lookupEmail.isBlank()) {
             throw new RuntimeException("Email pengguna tidak ditemukan");
         }
-        User user = userRepository.findByEmail(lookupEmail)
+        User user = userRepository.findByEmailIgnoreCase(lookupEmail.trim())
                 .orElseThrow(() -> new RuntimeException("Pengguna tidak ditemukan"));
 
         if (profileData.getNama() != null && !profileData.getNama().isBlank()) {
@@ -146,8 +146,8 @@ public class AdminUserService {
             user.setNoTelepon(normalizedPhone);
         }
         if (profileData.getFotoProfil() != null && !profileData.getFotoProfil().isBlank()) {
-            userPhotosByEmail.put(user.getEmail().trim().toLowerCase(), profileData.getFotoProfil());
-            user.setFotoProfil(profileData.getFotoProfil());
+            String normEmail = user.getEmail().trim().toLowerCase(); String safeEmail = normEmail.replaceAll("[^a-zA-Z0-9._-]", "_"); String incomingPhoto = profileData.getFotoProfil(); if (!incomingPhoto.contains("profile_picture_") || incomingPhoto.contains("profile_picture_" + safeEmail + ".jpg")) { userPhotosByEmail.put(normEmail, incomingPhoto); user.setFotoProfil(incomingPhoto); }
+
         }
         User saved = userRepository.save(user);
         saved.setFotoProfil(userPhotosByEmail.get(saved.getEmail().trim().toLowerCase()));

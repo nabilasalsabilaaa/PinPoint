@@ -327,7 +327,11 @@ class PemerintahDetailTaskActivity : AppCompatActivity() {
         } else if (report.resolvedStatusKey() == "SELESAI" && evidenceDisplayUrls.isEmpty()) {
             tvAfterPhotoCountBadge.text = "Tuntas Diperbaiki"
             tvAfterPhotoOverlayHint.text = "Bukti perbaikan telah tercatat pada laporan selesai"
+            ivConditionAfter.visibility = View.VISIBLE
             ivConditionAfter.setImageResource(R.drawable.sampul)
+            ivCameraBadgeOverlay.visibility = View.GONE
+        } else if (evidenceDisplayUrls.isEmpty()) {
+            refreshEvidencePhotosUi()
         }
 
         isReportCompleted = report.resolvedStatusKey() == "SELESAI"
@@ -355,7 +359,7 @@ class PemerintahDetailTaskActivity : AppCompatActivity() {
         } else {
             bottomActionContainer.visibility = View.VISIBLE
             btnAddMoreEvidencePhoto.visibility = View.VISIBLE
-            ivCameraBadgeOverlay.visibility = View.VISIBLE
+            ivCameraBadgeOverlay.visibility = if (evidenceDisplayUrls.isEmpty()) View.VISIBLE else View.GONE
             layoutSwitchCloseTicket.visibility = View.VISIBLE
             tvEvidenceSectionSubtitle.text = "Unggah foto bukti pengerjaan (bisa lebih dari 1 foto) & keterangan"
         }
@@ -394,6 +398,8 @@ class PemerintahDetailTaskActivity : AppCompatActivity() {
                 "$count Foto Bukti Siap Diunggah - Ketuk untuk melihat & menggeser foto"
             }
             btnPreviewEvidencePhotos.text = "Lihat & Geser Foto ($count)"
+            ivCameraBadgeOverlay.visibility = View.GONE
+            ivConditionAfter.visibility = View.VISIBLE
             Glide.with(this)
                 .load(evidenceDisplayUrls.last())
                 .placeholder(R.drawable.sampul)
@@ -403,7 +409,9 @@ class PemerintahDetailTaskActivity : AppCompatActivity() {
             tvAfterPhotoCountBadge.text = "Belum ada foto dipilih"
             tvAfterPhotoOverlayHint.text = "Ketuk untuk memilih foto bukti perbaikan (bisa pilih lebih dari 1 foto)"
             btnPreviewEvidencePhotos.text = "Lihat & Geser Foto (0)"
-            ivConditionAfter.setImageResource(android.R.drawable.ic_menu_gallery)
+            ivConditionAfter.setImageDrawable(null)
+            ivConditionAfter.visibility = View.GONE
+            ivCameraBadgeOverlay.visibility = if (isReportCompleted) View.GONE else View.VISIBLE
         }
     }
 

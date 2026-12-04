@@ -296,6 +296,7 @@ class DetailLaporanActivity : AppCompatActivity() {
         phone: String?
     ) {
         val tvTicketNumber = findViewById<TextView>(R.id.tvTicketNumber)
+        val tvHeaderReportDate = findViewById<TextView>(R.id.tvHeaderReportDate)
         val tvDetailStatusBadge = findViewById<TextView>(R.id.tvDetailStatusBadge)
         val tvDetailCategory = findViewById<TextView>(R.id.tvDetailCategory)
         val tvDetailSeverityBadge = findViewById<TextView>(R.id.tvDetailSeverityBadge)
@@ -308,9 +309,13 @@ class DetailLaporanActivity : AppCompatActivity() {
         val tvGeotagCoordinates = findViewById<TextView>(R.id.tvGeotagCoordinates)
 
         val formattedDate = formatShortDate(date)
-        tvTicketNumber.text = if (formattedDate.isNotEmpty()) "ID $code • $formattedDate" else "ID $code"
+        tvTicketNumber.text = "ID $code"
         if (formattedDate.isNotEmpty()) {
+            tvHeaderReportDate.text = formattedDate
+            tvHeaderReportDate.visibility = View.VISIBLE
             tvDetailDateMeta.text = "Dilaporkan pada $formattedDate"
+        } else {
+            tvHeaderReportDate.visibility = View.GONE
         }
 
         if (!category.isNullOrBlank()) {

@@ -69,7 +69,7 @@ class OtpVerificationActivity : AppCompatActivity() {
         }
 
         setupOtpInputs()
-        startFifteenMinuteCountdown()
+        startOtpCountdown()
 
         btnBack.setOnClickListener { finish() }
 
@@ -108,12 +108,12 @@ class OtpVerificationActivity : AppCompatActivity() {
         otpBoxes[0].requestFocus()
     }
 
-    private fun startFifteenMinuteCountdown() {
+    private fun startOtpCountdown() {
         countDownTimer?.cancel()
         isExpired = false
-        val fifteenMinutesMs = 15 * 60 * 1000L
+        val otpDurationMs = 3 * 60 * 1000L
 
-        countDownTimer = object : CountDownTimer(fifteenMinutesMs, 1000L) {
+        countDownTimer = object : CountDownTimer(otpDurationMs, 1000L) {
             override fun onTick(millisUntilFinished: Long) {
                 val totalSeconds = millisUntilFinished / 1000
                 val minutes = totalSeconds / 60
@@ -123,7 +123,7 @@ class OtpVerificationActivity : AppCompatActivity() {
 
             override fun onFinish() {
                 isExpired = true
-                tvOtpTimer.text = "Kode OTP telah kedaluwarsa (lebih dari 15 menit)!"
+                tvOtpTimer.text = "Kode OTP telah kedaluwarsa (lebih dari 3 menit)!"
             }
         }.start()
     }
@@ -134,7 +134,7 @@ class OtpVerificationActivity : AppCompatActivity() {
 
     private fun verifyOtpCode() {
         if (isExpired) {
-            Toast.makeText(this, "Kode OTP sudah lewat 15 menit! Silakan klik Kirim Ulang.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Kode OTP sudah lewat 3 menit! Silakan klik Kirim Ulang.", Toast.LENGTH_LONG).show()
             return
         }
 
@@ -234,7 +234,7 @@ class OtpVerificationActivity : AppCompatActivity() {
                     if (response.isSuccessful) {
                         otpBoxes.forEach { it.setText("") }
                         otpBoxes[0].requestFocus()
-                        startFifteenMinuteCountdown()
+                        startOtpCountdown()
                         Toast.makeText(this@OtpVerificationActivity, "Kode OTP baru telah dikirim ke $email", Toast.LENGTH_SHORT).show()
                     } else {
                         Toast.makeText(this@OtpVerificationActivity, "Gagal mengirim ulang OTP", Toast.LENGTH_SHORT).show()
@@ -255,7 +255,7 @@ class OtpVerificationActivity : AppCompatActivity() {
                     if (response.isSuccessful) {
                         otpBoxes.forEach { it.setText("") }
                         otpBoxes[0].requestFocus()
-                        startFifteenMinuteCountdown()
+                        startOtpCountdown()
                         Toast.makeText(this@OtpVerificationActivity, "Kode OTP baru telah dikirim ke $email", Toast.LENGTH_SHORT).show()
                     } else {
                         Toast.makeText(this@OtpVerificationActivity, "Gagal mengirim ulang OTP", Toast.LENGTH_SHORT).show()

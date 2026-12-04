@@ -94,10 +94,22 @@ class Login : AppCompatActivity() {
                                 else -> 2L
                             }
 
-                            val userEmail = (loginData.email ?: emailOrPhone).lowercase()
-                            val permanentPhoto = permanentPrefs.getString("PROFILE_IMAGE_$userEmail", null)
-                                ?: permanentPrefs.getString("PROFILE_IMAGE_LAST", null)
-                            val resolvedPhoto = permanentPhoto ?: loginData.photoUrl
+                            val userEmail = (loginData.email ?: emailOrPhone).trim().lowercase()
+                            val safeEmail = userEmail.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+                            permanentPrefs.edit().remove("PROFILE_IMAGE_LAST").apply()
+
+                            val localProfileFile = java.io.File(filesDir, "profile_picture_$safeEmail.jpg")
+                            val savedEmailPhoto = permanentPrefs.getString("PROFILE_IMAGE_$userEmail", null)
+                                ?.takeIf { !it.contains("profile_picture_") || it.contains("profile_picture_$safeEmail.jpg") }
+                            val serverPhoto = loginData.photoUrl
+                                ?.takeIf { it.isNotBlank() && (!it.contains("profile_picture_") || it.contains("profile_picture_$safeEmail.jpg")) }
+
+                            val resolvedPhoto = when {
+                                localProfileFile.exists() -> android.net.Uri.fromFile(localProfileFile).toString()
+                                !savedEmailPhoto.isNullOrBlank() -> savedEmailPhoto
+                                !serverPhoto.isNullOrBlank() -> serverPhoto
+                                else -> null
+                            }
 
                             if (cbRememberMe.isChecked) {
                                 rememberPrefs.edit()
@@ -112,23 +124,24 @@ class Login : AppCompatActivity() {
                             val displayName = loginData.nama ?: loginData.fullName ?: emailOrPhone
 
                             sharedPreferences.edit().apply {
+                                clear()
                                 putLong("KEY_USER_ID", loginData.id ?: 0L)
                                 putLong("KEY_ID_ROLE", resolvedIdRole)
                                 putString("KEY_TOKEN", loginData.token)
                                 putString("KEY_NAME", displayName)
                                 putString("KEY_EMAIL", loginData.email ?: emailOrPhone)
                                 putString("KEY_ROLE", resolvedRoleStr)
-                                putString("KEY_PROFILE_IMAGE", resolvedPhoto)
+                                if (!resolvedPhoto.isNullOrBlank()) {
+                                    putString("KEY_PROFILE_IMAGE", resolvedPhoto)
+                                } else {
+                                    remove("KEY_PROFILE_IMAGE")
+                                }
                                 putString("KEY_PHONE", loginData.phoneNumber ?: loginData.noTelepon)
                                 putBoolean("KEY_IS_LOGGED_IN", true)
                                 if (cbRememberMe.isChecked) {
                                     putBoolean("KEY_REMEMBER_ME", true)
                                     putString("KEY_SAVED_IDENTIFIER", emailOrPhone)
                                     putString("KEY_SAVED_PASSWORD", password)
-                                } else {
-                                    remove("KEY_REMEMBER_ME")
-                                    remove("KEY_SAVED_IDENTIFIER")
-                                    remove("KEY_SAVED_PASSWORD")
                                 }
                                 apply()
                             }

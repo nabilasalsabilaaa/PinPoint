@@ -555,7 +555,7 @@ interface ApiService {
 }
 
 object ApiClient {
-    const val BASE_URL = "http://10.21.106.86:8081/"
+    const val BASE_URL = "http://192.168.110.70:8081/"
 
     fun resolveImageUrl(raw: String?): String? {
         if (raw.isNullOrBlank()) return null

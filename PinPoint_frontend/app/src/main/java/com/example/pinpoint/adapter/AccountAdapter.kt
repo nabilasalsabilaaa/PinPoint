@@ -121,32 +121,44 @@ class AccountAdapter(
         }
 
         holder.tvJoinDate.text = "Bergabung: " + (account.createdAt ?: "-")
-        holder.tvReportCountBadge.text = "${account.reportCount ?: 0} Laporan Terkirim"
+        if (resolvedRole == "USER") {
+            holder.tvReportCountBadge.visibility = View.VISIBLE
+            holder.tvReportCountBadge.text = "${account.reportCount ?: 0} Laporan Terkirim"
+        } else {
+            holder.tvReportCountBadge.visibility = View.GONE
+        }
 
         holder.btnActionLeft.setOnClickListener { onActionLeftClick(account) }
         holder.btnActionRight.setOnClickListener { onActionRightClick(account) }
+    }
+
+    private fun isValidPhotoForEmail(photoUri: String?, safeEmail: String): Boolean {
+        if (photoUri.isNullOrBlank()) return false
+        if (photoUri.contains("profile_picture_")) {
+            return safeEmail.isNotBlank() && photoUri.contains("profile_picture_$safeEmail.jpg")
+        }
+        return true
     }
 
     private fun resolveAccountPhoto(context: Context, emailKey: String, serverPhotoUrl: String?): String? {
         val permanentPrefs = context.getSharedPreferences("PermanentUserPrefs", Context.MODE_PRIVATE)
         val sessionPrefs = context.getSharedPreferences("UserSession", Context.MODE_PRIVATE)
         val sessionEmail = (sessionPrefs.getString("KEY_EMAIL", "") ?: "").trim().lowercase()
+        val safeEmail = emailKey.replace(Regex("[^a-zA-Z0-9._-]"), "_")
 
         if (emailKey.isNotBlank()) {
-            val savedByEmail = permanentPrefs.getString("PROFILE_IMAGE_$emailKey", null)
-            if (!savedByEmail.isNullOrBlank()) return savedByEmail
-
-            val safeEmail = emailKey.replace(Regex("[^a-zA-Z0-9._-]"), "_")
             val localFile = File(context.filesDir, "profile_picture_$safeEmail.jpg")
             if (localFile.exists()) return Uri.fromFile(localFile).toString()
 
+            val savedByEmail = permanentPrefs.getString("PROFILE_IMAGE_$emailKey", null)
+            if (isValidPhotoForEmail(savedByEmail, safeEmail)) return savedByEmail
+
             if (emailKey == sessionEmail) {
                 val sessionPhoto = sessionPrefs.getString("KEY_PROFILE_IMAGE", null)
-                    ?: permanentPrefs.getString("PROFILE_IMAGE_LAST", null)
-                if (!sessionPhoto.isNullOrBlank()) return sessionPhoto
+                if (isValidPhotoForEmail(sessionPhoto, safeEmail)) return sessionPhoto
             }
         }
-        return serverPhotoUrl?.takeIf { it.isNotBlank() }
+        return serverPhotoUrl?.takeIf { isValidPhotoForEmail(it, safeEmail) }
     }
 
     override fun getItemCount(): Int = accountList.size

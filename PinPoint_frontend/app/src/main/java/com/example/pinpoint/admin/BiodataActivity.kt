@@ -32,31 +32,28 @@ class BiodataActivity : AppCompatActivity() {
 
         etName.setText(currentName)
         etEmail.setText(if (currentEmail.isNotBlank()) currentEmail else "-")
-        etPhone.setText(if (!currentPhone.isNullOrBlank()) currentPhone else "Memuat nomor telepon...")
+        etPhone.setText(if (!currentPhone.isNullOrBlank()) currentPhone else "-")
 
-        ApiClient.fetchWithFallback(
-            callFactory = { api -> api.getAllUsers(token, null) },
-            onResponse = { _, response ->
-                if (response.isSuccessful && response.body() != null) {
-                    val me = response.body()!!.find { it.email.equals(currentEmail, ignoreCase = true) }
-                    if (me != null) {
-                        val resolvedPhone = me.resolvedPhone()
-                        etPhone.setText(resolvedPhone)
-                        sharedPreferences.edit().putString("KEY_PHONE", resolvedPhone).apply()
-                        if (etName.text.isNullOrBlank()) {
-                            etName.setText(me.resolvedFullName())
+        val currentRole = (sharedPreferences.getString("KEY_ROLE", "") ?: "").uppercase()
+        if (currentRole.contains("ADMIN")) {
+            ApiClient.fetchWithFallback(
+                callFactory = { api -> api.getAllUsers(token, null) },
+                onResponse = { _, response ->
+                    if (response.isSuccessful && response.body() != null) {
+                        val me = response.body()!!.find { it.email.equals(currentEmail, ignoreCase = true) }
+                        if (me != null) {
+                            val resolvedPhone = me.resolvedPhone()
+                            etPhone.setText(resolvedPhone)
+                            sharedPreferences.edit().putString("KEY_PHONE", resolvedPhone).apply()
+                            if (etName.text.isNullOrBlank()) {
+                                etName.setText(me.resolvedFullName())
+                            }
                         }
-                    } else if (currentPhone.isNullOrBlank()) {
-                        etPhone.setText("-")
                     }
-                }
-            },
-            onFailure = { _, _ ->
-                if (currentPhone.isNullOrBlank()) {
-                    etPhone.setText("-")
-                }
-            }
-        )
+                },
+                onFailure = { _, _ -> }
+            )
+        }
 
         btnBack.setOnClickListener { finish() }
 
@@ -72,13 +69,19 @@ class BiodataActivity : AppCompatActivity() {
             btnSave.isEnabled = false
             btnSave.text = "Menyimpan..."
 
+            val safeEmail = currentEmail.trim().lowercase().replace(Regex("[^a-zA-Z0-9._-]"), "_")
+            val scopedPhoto = sharedPreferences.getString("KEY_PROFILE_IMAGE", null)
+                ?.takeIf { !it.contains("profile_picture_") || it.contains("profile_picture_$safeEmail.jpg") }
+            val validPhone = etPhone.text.toString().trim()
+                .takeIf { it.isNotBlank() && it != "-" && it.any { ch -> ch.isDigit() } }
+
             val updateReq = UserAccountDto(
                 id = null,
                 fullName = newName,
-                email = etEmail.text.toString(),
-                phoneNumber = etPhone.text.toString(),
-                role = sharedPreferences.getString("KEY_ROLE", "ADMIN"),
-                photoUrl = sharedPreferences.getString("KEY_PROFILE_IMAGE", null)
+                email = currentEmail,
+                phoneNumber = validPhone,
+                role = sharedPreferences.getString("KEY_ROLE", "USER"),
+                photoUrl = scopedPhoto
             )
 
             ApiClient.fetchWithFallback(

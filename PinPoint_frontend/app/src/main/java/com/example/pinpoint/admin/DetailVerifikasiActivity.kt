@@ -101,6 +101,14 @@ class DetailVerifikasiActivity : AppCompatActivity() {
                     val report = response.body()!!
                     currentReport = report
                     tvReportIdCode.text = "ID ${report.resolvedCode()}"
+                    val tvReportHeaderDate = findViewById<TextView>(R.id.tvReportHeaderDate)
+                    val reportDateStr = report.resolvedCreatedAt()
+                    if (reportDateStr.isNotBlank() && reportDateStr != "-") {
+                        tvReportHeaderDate?.text = reportDateStr
+                        tvReportHeaderDate?.visibility = View.VISIBLE
+                    } else {
+                        tvReportHeaderDate?.visibility = View.GONE
+                    }
                     tvReportStatusBadge.text = report.resolvedStatusDisplay()
                     tvReportTitle.text = "${report.resolvedCategoryName()} - ${report.resolvedTitle()}"
                     tvCitizenDescription.text = report.resolvedDescription()

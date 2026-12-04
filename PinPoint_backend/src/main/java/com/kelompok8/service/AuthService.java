@@ -100,7 +100,7 @@ public class AuthService {
         userRequest.setNoTelepon(cleanPhone);
 
         String otp = generateSixDigitOtp();
-        LocalDateTime expiresAt = LocalDateTime.now().plusMinutes(15);
+        LocalDateTime expiresAt = LocalDateTime.now().plusMinutes(3);
 
         try {
             emailService.sendOtpEmail(cleanEmail, userRequest.getNama(), otp, "Registrasi Akun Baru");
@@ -125,7 +125,7 @@ public class AuthService {
         }
         if (LocalDateTime.now().isAfter(pending.expiresAt)) {
             pendingRegistrationsByEmail.remove(cleanEmail);
-            return "Error: Kode OTP sudah kedaluwarsa (lebih dari 15 menit). Silakan kirim ulang OTP.";
+            return "Error: Kode OTP sudah kedaluwarsa (lebih dari 3 menit). Silakan kirim ulang OTP.";
         }
         if (!pending.otp.equals(cleanOtp)) {
             return "Error: Kode OTP yang Anda masukkan salah! Gagal membuat akun.";
@@ -283,7 +283,7 @@ public class AuthService {
         }
 
         String otp = generateSixDigitOtp();
-        LocalDateTime expiresAt = LocalDateTime.now().plusMinutes(15);
+        LocalDateTime expiresAt = LocalDateTime.now().plusMinutes(3);
 
         try {
             emailService.sendOtpEmail(targetEmail, user.getNama(), otp, "Reset Kata Sandi");
@@ -308,7 +308,7 @@ public class AuthService {
         }
         if (LocalDateTime.now().isAfter(entry.expiresAt)) {
             resetOtpByEmail.remove(cleanEmail);
-            return "Error: Kode OTP sudah kedaluwarsa (lebih dari 15 menit). Silakan minta kode baru.";
+            return "Error: Kode OTP sudah kedaluwarsa (lebih dari 3 menit). Silakan minta kode baru.";
         }
         if (!entry.otp.equals(cleanOtp)) {
             return "Error: Kode OTP tidak cocok! Tidak dapat mereset kata sandi.";
@@ -333,7 +333,7 @@ public class AuthService {
         }
         if (LocalDateTime.now().isAfter(entry.expiresAt)) {
             resetOtpByEmail.remove(cleanEmail);
-            return "Error: Masa berlaku OTP (15 menit) telah habis! Silakan ulangi proses reset sandi.";
+            return "Error: Masa berlaku OTP (3 menit) telah habis! Silakan ulangi proses reset sandi.";
         }
         if (request.getOtp() != null && !request.getOtp().isBlank() && !entry.otp.equals(request.getOtp().trim())) {
             return "Error: Kode OTP tidak valid!";

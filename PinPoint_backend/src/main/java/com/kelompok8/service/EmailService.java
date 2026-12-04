@@ -83,7 +83,7 @@ public class EmailService {
         System.out.println("[PINPOINT OTP] Pengirim : " + SENDER_EMAIL);
         System.out.println("[PINPOINT OTP] Tujuan   : " + toEmail + " (" + displayName + ")");
         System.out.println("[PINPOINT OTP] Keperluan: " + purpose);
-        System.out.println("[PINPOINT OTP] Kode OTP : " + otpCode + " (Berlaku 15 Menit)");
+        System.out.println("[PINPOINT OTP] Kode OTP : " + otpCode + " (Berlaku 3 Menit)");
         System.out.println("==================================================");
 
         try {
@@ -171,9 +171,9 @@ public class EmailService {
                 +              otpCells
                 + "          </tr>"
                 + "        </table>"
-                + "        <!-- Kotak Peringatan Kuning 15 Menit -->"
+                + "        <!-- Kotak Peringatan Kuning 3 Menit -->"
                 + "        <div style=\"background-color: #FEF3C7; border-left: 4px solid #F59E0B; border-radius: 6px; padding: 14px 16px; margin-bottom: 28px; font-size: 12.5px; line-height: 1.5; color: #92400E;\">"
-                + "          &#9432; <strong>Kode berlaku selama 15 menit</strong> sejak email ini dikirimkan. Jangan bagikan kode ini kepada siapapun, termasuk tim PinPoint."
+                + "          &#9432; <strong>Kode berlaku selama 3 menit</strong> sejak email ini dikirimkan. Jangan bagikan kode ini kepada siapapun, termasuk tim PinPoint."
                 + "        </div>"
                 + "        <hr style=\"border: none; border-top: 1px solid #F1F5F9; margin: 0 0 20px 0;\" />"
                 + "        <!-- Footer -->"

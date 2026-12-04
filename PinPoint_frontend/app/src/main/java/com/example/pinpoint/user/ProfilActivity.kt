@@ -238,7 +238,7 @@ class ProfilActivity : AppCompatActivity() {
         val permanentPrefs = getSharedPreferences("PermanentUserPrefs", MODE_PRIVATE)
         permanentPrefs.edit()
             .putString("PROFILE_IMAGE_$email", localUri.toString())
-            .putString("PROFILE_IMAGE_LAST", localUri.toString())
+            .remove("PROFILE_IMAGE_LAST")
             .apply()
 
         updateProfilePictureOnServer(photoUriWithTimestamp)
@@ -247,19 +247,21 @@ class ProfilActivity : AppCompatActivity() {
     private fun displayUserInfo() {
         val sharedPreferences = getSharedPreferences("UserSession", MODE_PRIVATE)
         val permanentPrefs = getSharedPreferences("PermanentUserPrefs", MODE_PRIVATE)
+        permanentPrefs.edit().remove("PROFILE_IMAGE_LAST").apply()
 
         val name = sharedPreferences.getString("KEY_NAME", "Warga Pelapor") ?: "Warga Pelapor"
         val email = sharedPreferences.getString("KEY_EMAIL", null)
-            ?: sharedPreferences.getString("KEY_SAVED_IDENTIFIER", "warga@pinpoint.id")
             ?: "warga@pinpoint.id"
         val emailKey = email.trim().lowercase()
+        val safeEmail = emailKey.replace(Regex("[^a-zA-Z0-9._-]"), "_")
 
         tvProfileName.text = name
         tvProfileEmail.text = email
 
         val permanentPhoto = permanentPrefs.getString("PROFILE_IMAGE_$emailKey", null)
-            ?: permanentPrefs.getString("PROFILE_IMAGE_LAST", null)
+            ?.takeIf { !it.contains("profile_picture_") || it.contains("profile_picture_$safeEmail.jpg") }
         val sessionPhoto = sharedPreferences.getString("KEY_PROFILE_IMAGE", null)
+            ?.takeIf { !it.contains("profile_picture_") || it.contains("profile_picture_$safeEmail.jpg") }
 
         val localFile = getProfileImageFile(emailKey)
         val resolvedPhotoPath = when {
@@ -278,6 +280,11 @@ class ProfilActivity : AppCompatActivity() {
                 .skipMemoryCache(true)
                 .error(R.drawable.user)
                 .into(ivProfileAvatar)
+        } else {
+            val defaultPad = (20 * resources.displayMetrics.density).toInt()
+            Glide.with(this).clear(ivProfileAvatar)
+            ivProfileAvatar.setPadding(defaultPad, defaultPad, defaultPad, defaultPad)
+            ivProfileAvatar.setImageResource(R.drawable.user)
         }
     }
 
@@ -293,12 +300,6 @@ class ProfilActivity : AppCompatActivity() {
 
             val file = getProfileImageFile(email)
             FileOutputStream(file).use { out ->
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 92, out)
-                out.flush()
-            }
-
-            val fallbackFile = File(filesDir, "profile_picture_user.jpg")
-            FileOutputStream(fallbackFile).use { out ->
                 bitmap.compress(Bitmap.CompressFormat.JPEG, 92, out)
                 out.flush()
             }
@@ -363,6 +364,13 @@ class ProfilActivity : AppCompatActivity() {
         sharedPreferences.edit()
             .putBoolean("KEY_IS_LOGGED_IN", false)
             .remove("KEY_TOKEN")
+            .remove("KEY_USER_ID")
+            .remove("KEY_ID_ROLE")
+            .remove("KEY_NAME")
+            .remove("KEY_EMAIL")
+            .remove("KEY_ROLE")
+            .remove("KEY_PROFILE_IMAGE")
+            .remove("KEY_PHONE")
             .apply()
 
         val intent = Intent(this, Login::class.java)

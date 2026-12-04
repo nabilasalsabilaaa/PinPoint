@@ -54,12 +54,12 @@ class BantuanActivity : AppCompatActivity() {
         }
 
         btnCallCenterPhone.setOnClickListener {
-            val dialIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:08114110112"))
+            val dialIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:089512275480"))
             startActivity(dialIntent)
         }
 
         btnCallCenterWa.setOnClickListener {
-            val waUrl = "https://wa.me/628114110112?text=" + Uri.encode("Halo Helpdesk PinPoint, saya membutuhkan bantuan terkait aplikasi Admin.")
+            val waUrl = "https://wa.me/6289512275480?text=" + Uri.encode("Halo Call Center PinPoint, saya membutuhkan bantuan terkait aplikasi.")
             try {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(waUrl)))
             } catch (e: Exception) {

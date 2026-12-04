@@ -148,7 +148,22 @@ class KelolaAkunActivity : AppCompatActivity() {
         btnStatSpam.setOnClickListener { currentFilterType = FilterType.SPAM; applyFilterAndSearch() }
     }
 
+    private fun isLoggedInAdminAccount(
+        account: UserAccountDto,
+        loggedInId: Long,
+        loggedInEmail: String
+    ): Boolean {
+        if (account.resolvedRole() != "ADMIN") return false
+        if (loggedInId > 0L && account.id == loggedInId) return true
+        val accountEmail = account.email?.trim()?.lowercase() ?: ""
+        return loggedInEmail.isNotEmpty() && accountEmail == loggedInEmail
+    }
+
     private fun applyFilterAndSearch() {
+        val sessionPrefs = getSharedPreferences("UserSession", MODE_PRIVATE)
+        val loggedInUserId = sessionPrefs.getLong("KEY_USER_ID", 0L)
+        val loggedInEmail = (sessionPrefs.getString("KEY_EMAIL", "") ?: "").trim().lowercase()
+
         var list = globalUsersList
 
         list = when (currentFilterType) {
@@ -168,6 +183,10 @@ class KelolaAkunActivity : AppCompatActivity() {
                 it.resolvedFullName().contains(query, ignoreCase = true) ||
                 it.email?.contains(query, ignoreCase = true) == true
             }
+        }
+
+        list = list.sortedByDescending { account ->
+            isLoggedInAdminAccount(account, loggedInUserId, loggedInEmail)
         }
 
         accountAdapter.updateData(list)

@@ -66,47 +66,72 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <RelativeLayout
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="top"
                         android:layout_marginBottom="10dp">
 
                         <LinearLayout
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:gravity="center_vertical">
+                            android:layout_weight="1"
+                            android:layout_marginEnd="10dp"
+                            android:orientation="vertical">
 
-                            <ImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                android:src="@drawable/verif"
-                                app:tint="#0B3C8C"
-                                android:layout_marginEnd="6dp" />
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <ImageView
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:src="@drawable/verif"
+                                    app:tint="#0B3C8C"
+                                    android:layout_marginEnd="6dp" />
+
+                                <TextView
+                                    android:id="@+id/tvTicketNumber"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="ID #LP-0001"
+                                    android:textColor="#434653"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
 
                             <TextView
-                                android:id="@+id/tvTicketNumber"
-                                android:layout_width="wrap_content"
+                                android:id="@+id/tvHeaderReportDate"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="ID #LP-0001"
-                                android:textColor="#434653"
-                                android:textSize="13sp"
-                                android:textStyle="bold" />
+                                android:layout_marginTop="3dp"
+                                android:layout_marginStart="22dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:text="-"
+                                android:textColor="#64748B"
+                                android:textSize="11sp"
+                                android:visibility="gone" />
                         </LinearLayout>
 
                         <TextView
                             android:id="@+id/tvDetailStatusBadge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_alignParentEnd="true"
                             android:background="@drawable/bg_badge_green_light"
+                            android:maxLines="1"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="4dp"
                             android:text="Menunggu Verifikasi"
                             android:textColor="#00897B"
                             android:textSize="11sp"
                             android:textStyle="bold" />
-                    </RelativeLayout>
+                    </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
